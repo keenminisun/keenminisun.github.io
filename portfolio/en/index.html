@@ -1,0 +1,1927 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Portfolio</title><style>/* ============================================================
+   portfolio.css — v3
+   구조는 레퍼런스, 색/타이포는 의도적으로.
+   색 바꾸려면 --accent 한 줄만 고치면 됨.
+   ============================================================ */
+
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css');
+
+:root {
+  --blue-h: 216;
+  --blue-s: 42%;
+  --blue-34: hsl(var(--blue-h) var(--blue-s) 34%);
+  --blue-42: hsl(var(--blue-h) var(--blue-s) 42%);
+  --blue-52: hsl(var(--blue-h) var(--blue-s) 52%);
+  --blue-62: hsl(var(--blue-h) var(--blue-s) 62%);
+  --blue-78: hsl(var(--blue-h) var(--blue-s) 78%);
+  --blue-88: hsl(var(--blue-h) var(--blue-s) 88%);
+  --blue-92: hsl(var(--blue-h) var(--blue-s) 92%);
+  --blue-96: hsl(var(--blue-h) var(--blue-s) 96%);
+  --accent:      var(--blue-52);
+  --accent-deep: var(--blue-34);
+  --accent-tint: var(--blue-96);
+  --accent-chip: var(--blue-92);
+  --table-line:  var(--blue-78);
+  --ink:         #2f3235;
+  --ink-soft:    #555a61;
+  --ink-faint:   #8b9097;
+  --line:        var(--blue-88);
+  --code-bg:     var(--blue-96);
+  --soft-bg:     #f3f4f6;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@page { size: A4; margin: 17mm 15mm 19mm; }
+
+body {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+               'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  font-size: 9.9pt;
+  line-height: 1.68;
+  color: var(--ink-soft);
+  margin: 0;
+  word-break: keep-all;        /* 한글 어절 단위 줄바꿈 */
+  text-wrap: pretty;
+  -webkit-font-smoothing: antialiased;
+}
+
+p { margin: 0 0 6px; orphans: 2; widows: 2; }
+li { orphans: 2; widows: 2; }
+strong { font-weight: 650; color: var(--ink); }
+a { color: var(--accent-deep); text-decoration: none; border-bottom: 1px solid var(--blue-78); }
+
+/* 메타 정보용 모노 텍스처 — 태그 / 날짜 / 라벨이 공유 */
+.mono, .meta-line, .contact dt {
+  font-family: 'SF Mono', SFMono-Regular, Consolas, Menlo, monospace;
+  font-feature-settings: 'tnum';
+}
+
+/* ---------- 헤더 --------------------------------------------- */
+
+.hero-profile {
+  position: relative;
+  margin: 0 0 28px;
+  padding: 0 0 22px;
+  text-align: center;
+}
+.hero-role {
+  font-family: 'SF Mono', SFMono-Regular, Consolas, Menlo, monospace;
+  font-size: 9.2pt;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.hero-name {
+  font-size: 28pt;
+  font-weight: 560;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 4px 0 2px;
+}
+.hero-pronounce {
+  font-family: 'SF Mono', SFMono-Regular, Consolas, Menlo, monospace;
+  font-size: 8.4pt;
+  color: #b5bac0;
+  margin-bottom: 18px;
+}
+.hero-pronounce::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 1px;
+  margin: 14px auto 0;
+  background: var(--blue-88);
+}
+.profile-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 260px 260px;
+  column-gap: 44px;
+  row-gap: 8px;
+  width: 564px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: left;
+}
+.profile-grid::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 1px;
+  bottom: 1px;
+  width: 1px;
+  transform: translateX(-0.5px);
+  background: var(--blue-92);
+}
+.profile-column {
+  display: grid;
+  row-gap: 8px;
+}
+.profile-column:first-child {
+  padding-left: 42px;
+}
+.profile-item {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  align-items: baseline;
+  min-width: 0;
+  font-size: 8.8pt;
+  font-weight: 650;
+}
+.profile-item b {
+  font-family: 'SF Mono', SFMono-Regular, Consolas, Menlo, monospace;
+  font-size: 7.4pt;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.profile-item span,
+.profile-item a {
+  color: var(--ink-soft);
+}
+.profile-item a {
+  border-bottom: 0;
+}
+
+.tagline {
+  font-size: 13.5pt;
+  color: var(--ink-soft);
+  margin: 0 0 26px;
+  letter-spacing: -0.015em;
+}
+.tagline .sep  { color: #cfd8d5; margin: 0 10px; font-weight: 300; }
+.tagline .role { font-weight: 500; }
+/* 이름만 굵게 — 태그라인 첫 텍스트 */
+.tagline { font-weight: 400; }
+.tagline b, .tagline strong { font-weight: 800; color: var(--ink); }
+
+.contact { margin: 0; font-size: 9.6pt; overflow: hidden; }
+.contact dt {
+  float: left; clear: left;
+  width: 74px;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-top: 2.5px;
+}
+.contact dd { margin: 0 0 4px 74px; color: var(--ink); }
+
+hr { display: none; }   /* 섹션 헤더가 구분선 역할을 함 */
+
+/* ---------- 문서 헤딩 ------------------------------------------ */
+
+h1,
+h2 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h1 {
+  font-size: 16pt;
+  font-weight: 640;
+  letter-spacing: -0.018em;
+  line-height: 1.35;
+  color: var(--blue-34);
+  text-decoration: none;
+  margin: 38px 0 18px;
+  padding: 0;
+  border: 0;
+}
+
+h2 {
+  font-size: 11.5pt;
+  font-weight: 580;
+  letter-spacing: -0.012em;
+  line-height: 1.45;
+  color: var(--blue-52);
+  text-decoration: none;
+  margin: 23px 0 9px;
+  padding: 0;
+  border: 0;
+}
+
+h3 {
+  font-size: 9.2pt;
+  font-weight: 540;
+  letter-spacing: -0.005em;
+  line-height: 1.5;
+  color: var(--blue-62);
+  text-decoration: none;
+  margin: 14px 0 6px;
+  padding: 0;
+  border: 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* 프로젝트 소제목(### ...): 글자를 한 톤 진하게, 이력서 스타일 2처럼 아주 연한 하늘색 형광펜 */
+.project-block h3 {
+  width: fit-content;
+  padding: 0 4px;
+  font-weight: 620;
+  color: var(--blue-42);
+  background: #e8f2fc;
+}
+
+h1 a,
+h2 a,
+h3 a {
+  color: inherit;
+  border-bottom: 0;
+  text-decoration: none;
+}
+
+.company-entry {
+  display: grid;
+  grid-template-columns: 5px minmax(0, 1fr) auto;
+  column-gap: 14px;
+  row-gap: 3px;
+  align-items: end;
+  margin: 30px 0 18px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  /* 회사 카드는 소개 박스 바로 뒤에 이어 붙이고, 첫 프로젝트 제목과는 떨어지지 않게 */
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.company-entry::before {
+  content: "";
+  grid-row: 1 / 3;
+  grid-column: 1;
+  align-self: stretch;
+  background: var(--blue-62);
+}
+.company-period {
+  grid-column: 2;
+  grid-row: 1;
+  font-family: 'SF Mono', SFMono-Regular, Consolas, Menlo, monospace;
+  font-size: 8.4pt;
+  font-weight: 600;
+  color: var(--ink-faint);
+}
+.company-role {
+  grid-column: 3;
+  grid-row: 1;
+  font-size: 8.6pt;
+  font-weight: 620;
+  color: var(--ink-soft);
+  text-align: right;
+  white-space: nowrap;
+}
+.company-name {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: 15pt;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.company-team {
+  grid-column: 3;
+  grid-row: 2;
+  font-size: 8.6pt;
+  font-weight: 560;
+  color: var(--blue-42);
+  text-align: right;
+  white-space: nowrap;
+}
+
+h1.project-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 15.4pt;
+  font-weight: 640;
+  letter-spacing: -0.018em;
+  line-height: 1.4;
+  color: var(--blue-34);
+  margin: 24px 0 6px;
+  padding: 0;
+  border: 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+h1.project-title::before {
+  content: none;
+}
+h1.project-title .title {
+  flex: 1;
+}
+.project-block {
+  margin: 0 0 8px;
+  padding-left: 0;
+}
+h1.project-title .date {
+  flex: none;
+  margin-left: auto;
+  font-family: 'SF Mono', SFMono-Regular, Consolas, Menlo, monospace;
+  font-size: 8.5pt;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.35;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.project-meta {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 4px;
+  margin: 8px 0 12px;
+  padding: 9px 11px;
+  border: 1px solid var(--blue-88);
+  border-radius: 8px;
+  background: var(--blue-96);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.project-meta dt {
+  font-family: 'SF Mono', SFMono-Regular, Consolas, Menlo, monospace;
+  font-size: 7.4pt;
+  font-weight: 760;
+  color: var(--blue-42);
+  letter-spacing: 0.02em;
+}
+.project-meta dd {
+  margin: 0;
+  font-size: 8.7pt;
+  line-height: 1.48;
+  color: var(--ink-soft);
+}
+
+.project-block > p,
+.project-block > ul,
+.project-block > ol,
+.project-block > table,
+.project-block > pre,
+.project-block > blockquote,
+.project-block > .callout,
+.project-block > .project-meta,
+.project-block > .mermaid {
+  margin-left: 9px;
+}
+.project-block > h2,
+.project-block > h3,
+.project-block > h4 {
+  margin-left: 9px;
+}
+/* ---------- 기간 / 기술 스택 ----------------------------------- */
+
+.meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 10px;
+  margin: 0 0 13px;
+  font-family: 'SF Mono', SFMono-Regular, Consolas, Menlo, monospace;
+  font-size: 8.4pt;
+  color: var(--ink-faint);
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.meta-line .period {
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.meta-line .tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px 5px;
+}
+.meta-line .tag {
+  display: inline-block;
+  color: var(--ink-soft);
+  background: var(--accent-chip);
+  border: 0;
+  border-radius: 1px;
+  padding: 1px 6px;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+/* ---------- 소제목 (#### 해결한 일) ---------------------------- */
+
+h4 {
+  position: relative;
+  display: block;
+  width: fit-content;
+  font-size: 8.7pt;
+  font-weight: 580;
+  letter-spacing: -0.005em;
+  color: var(--blue-62);
+  background: transparent;
+  border-radius: 0;
+  margin: 13px 0 7px;
+  padding: 1px 0 1px 9px;
+  border-left: 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+h4::before {
+  content: none;
+}
+
+/* ---------- 불릿 ---------------------------------------------- */
+
+ul { list-style: disc; padding-left: 18px; margin: 0 0 4px; }
+ul li { padding-left: 2px; margin-bottom: 5px; }
+ul li::marker { color: var(--ink); font-size: 0.9em; }
+ul ul { margin: 5px 0 0; list-style-type: circle; }
+ol { padding-left: 19px; margin: 0 0 4px; }
+ol li { margin-bottom: 5px; }
+ol li::marker { color: var(--ink); font-weight: 700; font-size: 0.9em; }
+
+/* ---------- 배운점 박스 (> 인용문) ----------------------------- */
+
+blockquote {
+  background: var(--accent-tint);
+  border: 0;
+  border-radius: 6px;
+  margin: 16px 0 0;
+  padding: 13px 16px 14px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+blockquote p { margin: 0 0 7px; font-size: 9.8pt; }
+blockquote p:first-child {
+  font-size: 9pt;
+  font-weight: 620;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  margin-bottom: 9px;
+}
+blockquote p:first-child strong { color: var(--ink); font-weight: 620; }
+blockquote p:nth-child(2) { color: var(--ink); }
+blockquote p:last-child { margin-bottom: 0; }
+blockquote ul { margin-bottom: 0; }
+
+.callout {
+  background: var(--accent-tint);
+  border-radius: 6px;
+  margin: 14px 0 0;
+  padding: 12px 16px 13px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.callout-head {
+  font-size: 9pt;
+  font-weight: 620;
+  color: var(--blue-42);
+  margin-bottom: 5px;
+}
+.callout p,
+.callout ul {
+  margin-bottom: 0;
+}
+
+/* ---------- 코드 ----------------------------------------------- */
+
+code {
+  font-family: 'SF Mono', SFMono-Regular, Consolas, Menlo, monospace;
+  font-size: 0.88em;
+  background: var(--blue-96);
+  border-radius: 4px;
+  padding: 1.5px 5px;
+  color: var(--blue-34);
+}
+pre {
+  background: var(--accent-tint);
+  border: 0;
+  border-radius: 5px;
+  padding: 13px 16px;
+  overflow-x: auto;
+  font-size: 8.6pt;
+  line-height: 1.6;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+pre code { background: none; padding: 0; color: var(--ink); font-size: 1em; }
+pre code,
+pre code * { background: transparent !important; }
+
+/* ---------- 표 ------------------------------------------------- */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12px 0 16px;
+  border: 0;
+  border-top: 1.5px solid var(--blue-62);
+  font-size: 9.2pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+th, td {
+  border: 0;
+  border-bottom: 1px solid var(--blue-92);
+  padding: 7px 10px;
+  text-align: left;
+}
+th {
+  background: transparent;
+  color: var(--blue-42);
+  font-weight: 620;
+  font-size: 8.4pt;
+  letter-spacing: 0.01em;
+  border-bottom: 1.5px solid var(--table-line);
+}
+tr:last-child td { border-bottom: none; }
+.glance-table { margin: 8px 0 10px; font-size: 8.8pt; line-height: 1.4; }
+.glance-table th, .glance-table td { padding: 5px 8px; }
+
+/* intro: who I am as a developer -> soft blue-gray panel under the glance table */
+.intro-box {
+  background: hsl(214 22% 95.5%);
+  border-radius: 8px;
+  padding: 12px 18px 8px;
+  margin: 14px 0 6px;
+}
+.intro-box > h3:first-child {
+  margin-top: 0;
+  font-size: 10pt;
+  font-weight: 650;
+  color: var(--blue-42);
+}
+.intro-box h4 { padding-left: 0; }
+.intro-box p:last-child { margin-bottom: 4px; }
+td:nth-child(n + 2),
+th:nth-child(n + 2) { text-align: right; }
+
+/* ---------- mermaid -------------------------------------------- */
+
+.mermaid {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 14px;
+  margin: 14px 0;
+  text-align: center;
+  line-height: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.mermaid svg { max-width: 100% !important; width: auto !important; height: auto !important; max-height: 110mm; }
+
+/* ---------- 유틸 ------------------------------------------------ */
+
+/* 페이지 경계가 어색할 때 .md 에 삽입: <div class="page-break"></div> */
+.page-break { break-after: page; page-break-after: always; }
+
+::selection { background: var(--accent-tint); }
+/*# sourceURL=/Users/runner/work/portfolio/portfolio/portfolio/styles/style.css*/</style><style>pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 1em
+}
+code.hljs {
+  padding: 3px 5px
+}
+/*!
+  Theme: GitHub
+  Description: Light theme as seen on github.com
+  Author: github.com
+  Maintainer: @Hirse
+  Updated: 2021-05-15
+
+  Outdated base version: https://github.com/primer/github-syntax-light
+  Current colors taken from GitHub's CSS
+*/
+.hljs {
+  color: #24292e;
+  background: #ffffff
+}
+.hljs-doctag,
+.hljs-keyword,
+.hljs-meta .hljs-keyword,
+.hljs-template-tag,
+.hljs-template-variable,
+.hljs-type,
+.hljs-variable.language_ {
+  /* prettylights-syntax-keyword */
+  color: #d73a49
+}
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.class_.inherited__,
+.hljs-title.function_ {
+  /* prettylights-syntax-entity */
+  color: #6f42c1
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-literal,
+.hljs-meta,
+.hljs-number,
+.hljs-operator,
+.hljs-variable,
+.hljs-selector-attr,
+.hljs-selector-class,
+.hljs-selector-id {
+  /* prettylights-syntax-constant */
+  color: #005cc5
+}
+.hljs-regexp,
+.hljs-string,
+.hljs-meta .hljs-string {
+  /* prettylights-syntax-string */
+  color: #032f62
+}
+.hljs-built_in,
+.hljs-symbol {
+  /* prettylights-syntax-variable */
+  color: #e36209
+}
+.hljs-comment,
+.hljs-code,
+.hljs-formula {
+  /* prettylights-syntax-comment */
+  color: #6a737d
+}
+.hljs-name,
+.hljs-quote,
+.hljs-selector-tag,
+.hljs-selector-pseudo {
+  /* prettylights-syntax-entity-tag */
+  color: #22863a
+}
+.hljs-subst {
+  /* prettylights-syntax-storage-modifier-import */
+  color: #24292e
+}
+.hljs-section {
+  /* prettylights-syntax-markup-heading */
+  color: #005cc5;
+  font-weight: bold
+}
+.hljs-bullet {
+  /* prettylights-syntax-markup-list */
+  color: #735c0f
+}
+.hljs-emphasis {
+  /* prettylights-syntax-markup-italic */
+  color: #24292e;
+  font-style: italic
+}
+.hljs-strong {
+  /* prettylights-syntax-markup-bold */
+  color: #24292e;
+  font-weight: bold
+}
+.hljs-addition {
+  /* prettylights-syntax-markup-inserted */
+  color: #22863a;
+  background-color: #f0fff4
+}
+.hljs-deletion {
+  /* prettylights-syntax-markup-deleted */
+  color: #b31d28;
+  background-color: #ffeef0
+}
+.hljs-char.escape_,
+.hljs-link,
+.hljs-params,
+.hljs-property,
+.hljs-punctuation,
+.hljs-tag {
+  /* purposely ignored */
+  
+}/*# sourceURL=/Users/runner/work/portfolio/portfolio/node_modules/highlight.js/styles/github.css*/</style><style>
+/* Screen-only overrides for the HTML build (appended after style.css). */
+body {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 48px 28px 80px;
+  font-size: 10.5pt;
+}
+
+.mermaid svg { max-height: none; }
+
+@media (max-width: 640px) {
+  body { padding: 24px 16px 56px; font-size: 10pt; }
+  table { display: block; overflow-x: auto; }
+  .profile-grid { grid-template-columns: 1fr; width: auto; row-gap: 8px; }
+  .profile-grid::before { display: none; }
+  .profile-column:first-child { padding-left: 0; }
+  pre { overflow-x: auto; }
+}
+
+/* Markdown table alignment; html-cleanup.js turns align="..." into these classes.
+   th/td + class beats style.css's td:nth-child(n + 2) rule. */
+th.align-left, td.align-left { text-align: left; }
+th.align-center, td.align-center { text-align: center; }
+th.align-right, td.align-right { text-align: right; }
+</style><style>.pf-nav{position:sticky;top:0;z-index:10;display:flex;justify-content:flex-end;gap:8px;max-width:820px;margin:0 auto;padding:10px 28px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);font:600 12px/1.4 -apple-system,BlinkMacSystemFont,sans-serif}.pf-nav a{border:1px solid #cbd5e1;border-bottom:1px solid #cbd5e1;border-radius:999px;padding:4px 12px;color:#334155;background:#fff;text-decoration:none}.pf-nav a:hover{background:#f1f5f9}@media print{.pf-nav{display:none}}</style></head>
+	<body class=""><nav class="pf-nav"><a href="/resume/en/">Resume</a><a href="/portfolio/kr/">한국어</a><a href="/portfolio/en/portfolio.pdf" download="[Minseon Kim] Portfolio.pdf">Download PDF</a></nav>
+		<header class="hero-profile">
+  <div class="hero-role">Backend Engineer Portfolio</div>
+  <div class="hero-name">Minseon Kim</div>
+  <div class="hero-pronounce">Minsun Kim</div>
+  <div class="profile-grid">
+    <div class="profile-column">
+      <div class="profile-item">
+        <b>Phone</b>
+        <a href="tel:+821026485815">+82 10-2648-5815</a>
+      </div>
+      <div class="profile-item">
+        <b>Email</b>
+        <a href="mailto:minisundev@gmail.com">minisundev@gmail.com</a>
+      </div>
+    </div>
+    <div class="profile-column">
+      <div class="profile-item">
+        <b>Blog</b>
+        <a href="https://greedydeveloper.tistory.com">greedydeveloper.tistory.com</a>
+      </div>
+      <div class="profile-item">
+        <b>LinkedIn</b>
+        <a href="https://kr.linkedin.com/in/minsun-kim-dev">minsun-kim-dev</a>
+      </div>
+    </div>
+  </div>
+</header>
+<h2 id="what-kind-of-engineer-i-am">What Kind of Engineer I Am</h2>
+<section class="intro-box"><h3 id="separating-distinct-concepts-identifying-the-same-thing-by-one-criterion">Separating distinct concepts, identifying the same thing by one criterion</h3><p>I split different meanings mixed into one classification into independent dimensions, and unify things identified in several ways under one criterion. My strength is <strong>drawing clear boundaries between concepts to simplify data structures and processing flows</strong>.</p><h4 id="01-splitting-mixed-classification-criteria-into-independent-dimensions">01. Splitting mixed classification criteria into independent dimensions</h4><p>The Weather Agent's intents (<code>current</code>, <code>daily</code>, <code>airquality</code>, <code>temperature</code>, …) mixed time range with weather attribute, so <code>temperature</code> alone could not determine the query period. I proposed that <strong>intents express the query range and entities the queried attributes</strong>, so their combination alone selects the required API and data fields; the proposal was adopted into the classification scheme.</p><h4 id="02-separating-expression-from-identification">02. Separating expression from identification</h4><p>Using each language's place name as the cache key meant Korean and Vietnamese users got different temperatures for the same place and time. I traced the cause to <strong>using a language-dependent place name as the location's identifier</strong> and proposed a latitude/longitude-based cache key; after team discussion, we ultimately removed the cache altogether.</p><h4 id="03-an-llm-output-contract-that-separates-action-from-business-flow">03. An LLM output contract that separates action from business flow</h4><p>The roaming agent's original intent classifier picked one of <code>subscribe</code>/<code>modify</code>/<code>cancel</code>/<code>agent</code>, mixing business flow and action in one taxonomy. I <strong>designed and implemented a command contract that separates action (<code>type</code>), flow (<code>flow</code>), lookup target (<code>topics</code>), and request nature (<code>request</code>)</strong>, so new flows can be added without changing how shared actions are classified.</p></section>
+
+
+
+
+
+
+
+<h2 id="core-competencies">Core Competencies</h2>
+<h3 id="data-modeling">Data Modeling</h3>
+<table>
+<thead>
+<tr>
+<th>Design principle</th>
+<th>Application</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Separate classification dimensions</td>
+<td>Intent represents query scope; Entity represents requested attributes (Weather Agent)</td>
+</tr>
+<tr>
+<td>Separate temporal dimensions</td>
+<td>Model date selection, time of day, explicit duration, boundary relation, and response granularity independently (Weather Agent)</td>
+</tr>
+<tr>
+<td>Separate expression from identity</td>
+<td>Traced temperature mismatches to language-specific place names used as cache keys; proposed coordinates as the identifier (Weather Agent)</td>
+</tr>
+<tr>
+<td>Design command structure</td>
+<td>Split one intent into action (<code>type</code>), flow (<code>flow</code>), lookup targets (<code>topics</code>), and request nature (<code>request</code>) (Roaming)</td>
+</tr>
+<tr>
+<td>Model conversation state and carryover</td>
+<td>Use structured state instead of raw history and conditionally carry forward only allowed slots (Weather Agent, Roaming)</td>
+</tr>
+</tbody></table>
+<h3 id="experiment--validation">Experiment &amp; Validation</h3>
+<ul>
+<li>Compare model and engine effects on the same 2,116 turns using McNemar's test.</li>
+<li>Compare Sparse JSON on 722 matched pairs with the same model and requests, using control metrics and statistical tests.</li>
+<li>Automate 3,000+ multilingual regression cases; separate rule-based checks from AI-judge evaluation.</li>
+<li>Compare result sets before and after SQL changes; reject optimizations that change results.</li>
+</ul>
+<h3 id="performance-optimization">Performance Optimization</h3>
+<ul>
+<li>Use SQL execution plans and composite-index analysis to reduce queries running for over five hours to minutes.</li>
+<li>Reduce repeated queries caused by JPA auto-flush by approximately 50%.</li>
+<li>Reduce LLM input by up to 99.5% by sending only required data.</li>
+<li>Cut external API processing time by up to 84.2% through parallel calls and TTFT by 40.7% through parallel card and response streaming.</li>
+</ul>
+<h3 id="system-reliability">System Reliability</h3>
+<ul>
+<li>Separate LLM interpretation from backend routing and execution; validate button tokens.</li>
+<li>Carry forward structured state and verify AI responses against system decisions.</li>
+<li>Propagate request cancellation and eliminate races over shared mutable state.</li>
+<li>Stabilize Event Hubs partition routing and use graceful shutdown for in-flight streams.</li>
+</ul>
+<h2 id="projects-at-a-glance">Projects at a Glance</h2>
+<table class="glance-table">
+<thead>
+<tr>
+<th>Project</th>
+<th>Technical contribution</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. KT Roaming Support AI Agent</strong> (sole engine designer)</td>
+<td>Modeled commands and conversation state; redesigned the engine; ran controlled comparisons</td>
+<td>Same-model pass rate <strong>89.8% → 94.8%</strong> (p &lt; 0.001); estimated cost down <strong>31.8%</strong> (<strong>73.5%</strong> including model migration)</td>
+</tr>
+<tr>
+<td><strong>2. Viettel Weather Agent</strong> (sole designer)</td>
+<td>Five temporal dimensions, typed processing pipeline, and data reduction</td>
+<td>LLM input down up to <strong>99.5%</strong>; TTFT down <strong>40.7%</strong></td>
+</tr>
+<tr>
+<td><strong>3. LLM Agent Regression Test Automation</strong> (sole engineer)</td>
+<td>Automated multilingual tests and separated rule-based and AI evaluation; compared model configurations</td>
+<td><strong>8 hours → about 20 minutes</strong>; <strong>3,000+</strong> test cases</td>
+</tr>
+<tr>
+<td><strong>4. GiGA Genie Training Data Platform</strong> (sole developer)</td>
+<td>Analyzed SQL execution plans, optimized queries and indexes, and verified result equivalence</td>
+<td><strong>5+ hours → minutes</strong>; <strong>100%</strong> equivalent results across seven queries</td>
+</tr>
+<tr>
+<td><strong>5. KT AI Voicebot Operations Platform</strong> (4-person workstream)</td>
+<td>Improved the order of JPA lookups, updates, and persistence</td>
+<td>Repeated queries reduced by approximately <strong>50%</strong></td>
+</tr>
+</tbody></table>
+<hr>
+<div class="company-entry"><div class="company-period">July 2024 – Present</div><div class="company-role">Backend Engineer</div><div class="company-name">KT ds</div><div class="company-team">Media Agent Development Team</div></div>
+
+<section class="project-block"><h1 id="1-kt-roaming-customer-support-ai-agent--conversation-engine-redesign" class="project-title">KT Roaming Customer Support AI Agent | Conversation Engine Redesign</h1><p><strong>August 2026 – Present</strong><br><code>Python</code> <code>FastAPI</code> <code>LangGraph</code> <code>Azure OpenAI</code> <code>Langfuse</code> <code>Event Hubs</code> <code>Application Insights</code></p><dl class="project-meta"><dt>Period</dt><dd>August 2026 – Present</dd><dt>Team</dt><dd>Two roaming agent engineers; joined an ongoing project and redesigned the conversation engine solo</dd><dt>Scope</dt><dd>Conversation engine and state-management redesign; structured multi-turn context carryover; response validation; production reliability; test and analysis tooling</dd></dl><p>This agent is one of the sub-agents behind My AI, the chat support assistant in KT's My KT app and website. It handles recommendations, lookups, sign-ups, changes, and cancellations for international roaming plans.</p><p>I joined the project after it was already in production and addressed fundamental issues exposed during the GPT-5.2 → GPT-5.4 mini migration through an architectural redesign. I replaced an engine heavily dependent on LLM intent classifications with a contract-driven, multi-stage pipeline. Analysis of production logs revealed cross-turn context contamination; rather than patching individual symptoms, I changed how conversation history was represented and carried forward.</p><blockquote>
+<p><strong>Key design decision:</strong> Irreversible or consequential operations such as subscription and cancellation must not depend on a single LLM classification. The LLM structures customer utterances; code decides and validates routing, policy, execution, and response facts. Values that could mislead the LLM should be removed from its input, not merely forbidden by prompt rules.</p>
+</blockquote><h2 id="project-details">Project Details</h2><ul>
+<li><strong>Role:</strong> Solely architected and fully reimplemented the conversation engine, redesigned multi-turn state management, and handled production incidents.</li>
+<li><strong>Scope:</strong> Turn-processing contracts, routing, subscription/modification/cancellation/recommendation flows, prior-value carryover, response validation, output-leakage prevention, graceful shutdown, Event Hubs integration, production replay, and version comparison tools.</li>
+<li><strong>Contribution:</strong> 157 personal commits (plus 86 merged PRs), 49 additional test/E2E files.</li>
+<li><strong>Validation:</strong> All cases passed: 168 history-contamination tests, 126 multi-turn regression tests, 176 improvement cases, and 24 platform multi-turn cases.</li>
+<li><strong>Key result:</strong> On the same 2,116 turns, model migration and redesign reduced estimated cost by <strong>73.5% ($56.91 → $15.06)</strong> and raised the pass rate from <strong>90.0% to 94.8%</strong> (multi-turn <strong>85.9% → 95.8%</strong>).</li>
+</ul><h2 id="problems">Problems</h2><ul>
+<li>Subscription and cancellation execution depended on a single LLM intent classification.</li>
+<li>Raw prior conversations were sent to the LLM, causing countries, phone numbers, and product names from earlier turns to leak into the current request.</li>
+<li>The backend inspected the customer's original words again and discarded values the LLM had correctly normalized.</li>
+<li>AI-generated responses could contradict system decisions or expose JSON and internal messages.</li>
+<li>Deployments or Event Hubs incidents could silently interrupt response streams.</li>
+</ul><hr><h2 id="separating-interpretation-from-execution">Separating Interpretation from Execution</h2><h3 id="before-one-prompt-carried-the-entire-conversation">Before: one prompt carried the entire conversation</h3><p>Every turn that the intent classifier did not label as subscription, modification, or cancellation went to a single agent node, and that node's system prompt was responsible for the entire customer conversation.</p><div class="mermaid"><svg id="mermaid-1" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 1192.453125px;" viewBox="0.5 0 1192.453125 246" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mermaid-1{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-1 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-1 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-1 .error-icon{fill:#552222;}#mermaid-1 .error-text{fill:#552222;stroke:#552222;}#mermaid-1 .edge-thickness-normal{stroke-width:1px;}#mermaid-1 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-1 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-1 .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-1 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-1 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-1 .marker{fill:#666;stroke:#666;}#mermaid-1 .marker.cross{stroke:#666;}#mermaid-1 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-1 p{margin:0;}#mermaid-1 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#000000;}#mermaid-1 .cluster-label text{fill:#333;}#mermaid-1 .cluster-label span{color:#333;}#mermaid-1 .cluster-label span p{background-color:transparent;}#mermaid-1 .label text,#mermaid-1 span{fill:#000000;color:#000000;}#mermaid-1 .node rect,#mermaid-1 .node circle,#mermaid-1 .node ellipse,#mermaid-1 .node polygon,#mermaid-1 .node path{fill:#eee;stroke:#999;stroke-width:1px;}#mermaid-1 .rough-node .label text,#mermaid-1 .node .label text,#mermaid-1 .image-shape .label,#mermaid-1 .icon-shape .label{text-anchor:middle;}#mermaid-1 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-1 .rough-node .label,#mermaid-1 .node .label,#mermaid-1 .image-shape .label,#mermaid-1 .icon-shape .label{text-align:center;}#mermaid-1 .node.clickable{cursor:pointer;}#mermaid-1 .root .anchor path{fill:#666!important;stroke-width:0;stroke:#666;}#mermaid-1 .arrowheadPath{fill:#333333;}#mermaid-1 .edgePath .path{stroke:#666;stroke-width:1px;}#mermaid-1 .flowchart-link{stroke:#666;fill:none;}#mermaid-1 .edgeLabel{background-color:white;text-align:center;}#mermaid-1 .edgeLabel p{background-color:white;}#mermaid-1 .edgeLabel rect{opacity:0.5;background-color:white;fill:white;}#mermaid-1 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#mermaid-1 .cluster rect{fill:hsl(0, 0%, 98.9215686275%);stroke:#707070;stroke-width:1px;}#mermaid-1 .cluster text{fill:#333;}#mermaid-1 .cluster span{color:#333;}#mermaid-1 .node .collapsed-indicator{fill:#707070;stroke:none;opacity:0.6;}#mermaid-1 .node .collapsed-separator{stroke:#707070;stroke-width:0.75px;}#mermaid-1 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(-160, 0%, 93.3333333333%);border:1px solid #707070;border-radius:2px;pointer-events:none;z-index:100;}#mermaid-1 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#mermaid-1 rect.text{fill:none;stroke-width:0;}#mermaid-1 .icon-shape,#mermaid-1 .image-shape{background-color:white;text-align:center;}#mermaid-1 .icon-shape p,#mermaid-1 .image-shape p{background-color:white;padding:2px;}#mermaid-1 .icon-shape .label rect,#mermaid-1 .image-shape .label rect{opacity:0.5;background-color:white;fill:white;}#mermaid-1 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mermaid-1 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mermaid-1 .node .neo-node{stroke:#999;}#mermaid-1 [data-look="neo"].node rect,#mermaid-1 [data-look="neo"].cluster rect,#mermaid-1 [data-look="neo"].node polygon{stroke:url(#mermaid-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1 [data-look="neo"].swimlane.cluster rect{filter:none;}#mermaid-1 [data-look="neo"].node path{stroke:url(#mermaid-1-gradient);stroke-width:1px;}#mermaid-1 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1 [data-look="neo"].node .neo-line path{stroke:#999;filter:none;}#mermaid-1 [data-look="neo"].node circle{stroke:url(#mermaid-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1 [data-look="neo"].node circle .state-start{fill:#000000;}#mermaid-1 [data-look="neo"].icon-shape .icon{fill:url(#mermaid-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mermaid-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-1 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}#mermaid-1 .llm&gt;*{fill:rgb(253, 241, 238)!important;stroke:rgb(217, 120, 95)!important;color:rgb(107, 42, 26)!important;}#mermaid-1 .llm span{fill:rgb(253, 241, 238)!important;stroke:rgb(217, 120, 95)!important;color:rgb(107, 42, 26)!important;}#mermaid-1 .llm tspan{fill:rgb(107, 42, 26)!important;}#mermaid-1 .node&gt;*{fill:rgb(238, 243, 250)!important;stroke:rgb(79, 122, 176)!important;color:rgb(31, 59, 92)!important;}#mermaid-1 .node span{fill:rgb(238, 243, 250)!important;stroke:rgb(79, 122, 176)!important;color:rgb(31, 59, 92)!important;}#mermaid-1 .node tspan{fill:rgb(31, 59, 92)!important;}</style><g><marker id="mermaid-1_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mermaid-1_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-1_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-1_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mermaid-1_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M112.701,100.342L136.195,91.452C159.689,82.561,206.676,64.781,255.267,55.89C303.857,47,354.049,47,379.146,47L404.242,47" id="mermaid-1-L_IC_EX_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_IC_EX_0" data-points="W3sieCI6MTEyLjcwMTE4NTE1OTkzNjI3LCJ5IjoxMDAuMzQxODEwMTU5OTM2Mjd9LHsieCI6MjUzLjY2NDA2MjUsInkiOjQ3fSx7IngiOjQwOC4yNDIxODc1LCJ5Ijo0N31d" data-look="classic" marker-end="url(#mermaid-1_flowchart-v2-pointEnd)"></path><path d="M522.57,47L545.422,47C568.273,47,613.977,47,653.971,48.792C693.966,50.583,728.251,54.166,745.394,55.958L762.537,57.75" id="mermaid-1-L_EX_FN_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_EX_FN_0" data-points="W3sieCI6NTIyLjU3MDMxMjUsInkiOjQ3fSx7IngiOjY1OS42Nzk2ODc1LCJ5Ijo0N30seyJ4Ijo3NjYuNTE1NjI1LCJ5Ijo1OC4xNjUzMzY3OTcxNzk0MzV9XQ==" data-look="classic" marker-end="url(#mermaid-1_flowchart-v2-pointEnd)"></path><path d="M112.701,133.658L136.195,142.548C159.689,151.439,206.676,169.219,250.221,178.11C293.766,187,333.867,187,353.918,187L373.969,187" id="mermaid-1-L_IC_AG_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_IC_AG_0" data-points="W3sieCI6MTEyLjcwMTE4NTE1OTkzNjI3LCJ5IjoxMzMuNjU4MTg5ODQwMDYzNzN9LHsieCI6MjUzLjY2NDA2MjUsInkiOjE4N30seyJ4IjozNzcuOTY4NzUsInkiOjE4N31d" data-look="classic" marker-end="url(#mermaid-1_flowchart-v2-pointEnd)"></path><path d="M552.844,165.396L570.65,160.997C588.456,156.598,624.068,147.799,659.047,137.689C694.026,127.579,728.373,116.157,745.547,110.447L762.72,104.736" id="mermaid-1-L_AG_FN_0" class=" edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_AG_FN_0" data-points="W3sieCI6NTUyLjg0Mzc1LCJ5IjoxNjUuMzk2NDI5MDAyMjkyMn0seyJ4Ijo2NTkuNjc5Njg3NSwieSI6MTM5fSx7IngiOjc2Ni41MTU2MjUsInkiOjEwMy40NzM5MjgzNzI2MTA4N31d" data-look="classic" marker-end="url(#mermaid-1_flowchart-v2-pointEnd)"></path><path d="M973.859,69L978.026,69C982.193,69,990.526,69,998.253,70.619C1005.979,72.238,1013.099,75.476,1016.658,77.095L1020.218,78.713" id="mermaid-1-L_FN_PP_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_FN_PP_0" data-points="W3sieCI6OTczLjg1OTM3NSwieSI6Njl9LHsieCI6OTk4Ljg1OTM3NSwieSI6Njl9LHsieCI6MTAyMy44NTkzNzUsInkiOjgwLjM2OTM1NjAzMjU2ODQ4fV0=" data-look="classic" marker-end="url(#mermaid-1_flowchart-v2-pointEnd)"></path><path d="M552.844,196.902L570.65,198.918C588.456,200.934,624.068,204.967,676.958,206.984C729.849,209,800.018,209,856.548,209C913.078,209,955.969,209,987.046,200.605C1018.122,192.209,1037.385,175.419,1047.017,167.024L1056.648,158.628" id="mermaid-1-L_AG_PP_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_AG_PP_0" data-points="W3sieCI6NTUyLjg0Mzc1LCJ5IjoxOTYuOTAxNjM2NzA3MjgyNzN9LHsieCI6NjU5LjY3OTY4NzUsInkiOjIwOX0seyJ4Ijo4NzAuMTg3NSwieSI6MjA5fSx7IngiOjk5OC44NTkzNzUsInkiOjIwOX0seyJ4IjoxMDU5LjY2MzU1Mjk4OTEzMDUsInkiOjE1Nn1d" data-look="classic" marker-end="url(#mermaid-1_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel" transform="translate(253.6640625, 47)"><g class="label" data-id="L_IC_EX_0" transform="translate(-99.3046875, -12)"><foreignObject width="198.609375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>subscribe / modify / cancel</p></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_EX_FN_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(253.6640625, 187)"><g class="label" data-id="L_IC_AG_0" transform="translate(-54.6484375, -12)"><foreignObject width="109.296875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>everything else</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(660.88445, 138.59938)"><g class="label" data-id="L_AG_FN_0" transform="translate(-81.8359375, -24)"><foreignObject width="163.671875" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>enters modify / cancel<br>via tool calls</p></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_FN_PP_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_AG_PP_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default llm " id="mermaid-1-flowchart-IC-0" data-look="classic" transform="translate(68.6796875, 117)"><polygon points="60.6796875,0 121.359375,-60.6796875 60.6796875,-121.359375 0,-60.6796875" class="label-container" transform="translate(-60.1796875, 60.6796875)" style="fill:#fdf1ee !important;stroke:#d9785f !important"></polygon><g class="label" style="color:#6b2a1a !important" transform="translate(-21.6796875, -24)"><rect></rect><foreignObject width="43.359375" height="48"><div style="color: rgb(107, 42, 26) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#6b2a1a !important" class="nodeLabel "><p>Intent<br>(LLM)</p></span></div></foreignObject></g></g><g class="node default llm " id="mermaid-1-flowchart-EX-2" data-look="classic" transform="translate(465.40625, 47)"><rect class="basic label-container" style="fill:#fdf1ee !important;stroke:#d9785f !important" x="-57.1640625" y="-39" width="114.328125" height="78"></rect><g class="label" style="color:#6b2a1a !important" transform="translate(-27.1640625, -24)"><rect></rect><foreignObject width="54.328125" height="48"><div style="color: rgb(107, 42, 26) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#6b2a1a !important" class="nodeLabel "><p>Entities<br>(LLM)</p></span></div></foreignObject></g></g><g class="node default node " id="mermaid-1-flowchart-FN-4" data-look="classic" transform="translate(870.1875, 69)"><rect class="basic label-container" style="fill:#eef3fa !important;stroke:#4f7ab0 !important" x="-103.671875" y="-39" width="207.34375" height="78"></rect><g class="label" style="color:#1f3b5c !important" transform="translate(-73.671875, -24)"><rect></rect><foreignObject width="147.34375" height="48"><div style="color: rgb(31, 59, 92) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#1f3b5c !important" class="nodeLabel "><p>subscribe / modify /<br>cancel nodes</p></span></div></foreignObject></g></g><g class="node default llm " id="mermaid-1-flowchart-AG-6" data-look="classic" transform="translate(465.40625, 187)"><rect class="basic label-container" style="fill:#fdf1ee !important;stroke:#d9785f !important" x="-87.4375" y="-51" width="174.875" height="102"></rect><g class="label" style="color:#6b2a1a !important" transform="translate(-57.4375, -36)"><rect></rect><foreignObject width="114.875" height="72"><div style="color: rgb(107, 42, 26) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#6b2a1a !important" class="nodeLabel "><p>Agent<br>(LLM + 10 tools)<br>357-line prompt</p></span></div></foreignObject></g></g><g class="node default llm " id="mermaid-1-flowchart-PP-10" data-look="classic" transform="translate(1104.40625, 117)"><rect class="basic label-container" style="fill:#fdf1ee !important;stroke:#d9785f !important" x="-80.546875" y="-39" width="161.09375" height="78"></rect><g class="label" style="color:#6b2a1a !important" transform="translate(-50.546875, -24)"><rect></rect><foreignObject width="101.09375" height="48"><div style="color: rgb(107, 42, 26) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#6b2a1a !important" class="nodeLabel "><p>Post-process<br>(LLM wording)</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="mermaid-1-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="mermaid-1-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="mermaid-1-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="hsl(0, 0%, 83.3333333333%)" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(0, 0%, 88.9215686275%)" stop-opacity="1"></stop></linearGradient></svg></div><p>The 357-line system prompt (about 19,000 characters) contained 64 "must / never / do not / required" rules, and the file had been modified 113 times. Five different kinds of responsibility were mixed into that one prompt.</p><table>
+<thead>
+<tr>
+<th>Responsibility carried by the prompt</th>
+<th>Actual rule in the prompt</th>
+<th>Owner after redesign</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Business decisions (9 types)</strong></td>
+<td>"For modification/cancellation requests, always call route_to_modify_or_cancel."</td>
+<td>Input Understanding + Router</td>
+</tr>
+<tr>
+<td><strong>Tool selection and arguments (10 tools)</strong></td>
+<td>"Nha Trang → Vietnam"; "set needs_data=False only for 'calls only'."</td>
+<td>Input Understanding slots + Flow Engine / Inquiry Runtime</td>
+</tr>
+<tr>
+<td><strong>Business policy</strong></td>
+<td>"Start date must be within N months of today"; "never promote subscription to a product the user already has."</td>
+<td>Policy rule table (code); only matching rules injected</td>
+</tr>
+<tr>
+<td><strong>Response format and UI</strong></td>
+<td><code>&lt;&lt;UI_SLIDE:prod_id:recommend&gt;&gt;</code> placeholders; print event copy verbatim exactly once.</td>
+<td>Response Composer</td>
+</tr>
+<tr>
+<td><strong>Leak prevention</strong></td>
+<td>Never expose product IDs, group codes, or JSON keys.</td>
+<td>Response Composer + output verification</td>
+</tr>
+</tbody></table><ul>
+<li><strong>The prompt was the only place to fix things:</strong> The only remedy for an error was adding another rule, and the more rules there were, the more they collided. The multi-turn contamination described below was a case where a specific field rule overrode a general prohibition.</li>
+<li><strong>No unit of verification:</strong> Whether even a single policy held could only be seen in LLM output, so unit testing was impossible, and changing the model meant re-checking all 64 rules from scratch.</li>
+<li><strong>Execution decided by the LLM:</strong> The route was set by the intent classifier and the agent's tool calls, and even consent to subscribe or cancel—a reply such as "yes"—was recorded directly as a consent flag from the entity extractor's <code>confirm</code>/<code>certainty</code> output.</li>
+<li><strong>Raw conversation in LLM input:</strong> The intent classifier, entity extractor, and agent all received recent raw conversation history, so bot messages and button labels left in history were classified as the current turn's intent and values.</li>
+<li><strong>Buttons as plaintext JSON:</strong> Button types and product IDs arrived as-is, and the server recorded consent flags without checking whether they matched the current session and stage.</li>
+<li><strong>Result:</strong> Swapping only the model to GPT-5.4 mini changed the route taken for the same utterance. In STG evaluation of the production engine, multi-turn appropriateness fell from 0.985 to 0.893 and similar-utterance stability from 32/43 to 27/43.</li>
+</ul><h3 id="redesign">Redesign</h3><p>I split each turn into four stages connected exclusively through explicit contracts—JSON slots and state—instead of free-form text.</p><div class="mermaid"><svg id="mermaid-2" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 1398.234375px;" viewBox="0 0 1398.234375 246" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mermaid-2{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-2 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-2 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-2 .error-icon{fill:#552222;}#mermaid-2 .error-text{fill:#552222;stroke:#552222;}#mermaid-2 .edge-thickness-normal{stroke-width:1px;}#mermaid-2 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-2 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-2 .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-2 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-2 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-2 .marker{fill:#666;stroke:#666;}#mermaid-2 .marker.cross{stroke:#666;}#mermaid-2 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-2 p{margin:0;}#mermaid-2 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#000000;}#mermaid-2 .cluster-label text{fill:#333;}#mermaid-2 .cluster-label span{color:#333;}#mermaid-2 .cluster-label span p{background-color:transparent;}#mermaid-2 .label text,#mermaid-2 span{fill:#000000;color:#000000;}#mermaid-2 .node rect,#mermaid-2 .node circle,#mermaid-2 .node ellipse,#mermaid-2 .node polygon,#mermaid-2 .node path{fill:#eee;stroke:#999;stroke-width:1px;}#mermaid-2 .rough-node .label text,#mermaid-2 .node .label text,#mermaid-2 .image-shape .label,#mermaid-2 .icon-shape .label{text-anchor:middle;}#mermaid-2 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-2 .rough-node .label,#mermaid-2 .node .label,#mermaid-2 .image-shape .label,#mermaid-2 .icon-shape .label{text-align:center;}#mermaid-2 .node.clickable{cursor:pointer;}#mermaid-2 .root .anchor path{fill:#666!important;stroke-width:0;stroke:#666;}#mermaid-2 .arrowheadPath{fill:#333333;}#mermaid-2 .edgePath .path{stroke:#666;stroke-width:1px;}#mermaid-2 .flowchart-link{stroke:#666;fill:none;}#mermaid-2 .edgeLabel{background-color:white;text-align:center;}#mermaid-2 .edgeLabel p{background-color:white;}#mermaid-2 .edgeLabel rect{opacity:0.5;background-color:white;fill:white;}#mermaid-2 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#mermaid-2 .cluster rect{fill:hsl(0, 0%, 98.9215686275%);stroke:#707070;stroke-width:1px;}#mermaid-2 .cluster text{fill:#333;}#mermaid-2 .cluster span{color:#333;}#mermaid-2 .node .collapsed-indicator{fill:#707070;stroke:none;opacity:0.6;}#mermaid-2 .node .collapsed-separator{stroke:#707070;stroke-width:0.75px;}#mermaid-2 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(-160, 0%, 93.3333333333%);border:1px solid #707070;border-radius:2px;pointer-events:none;z-index:100;}#mermaid-2 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#mermaid-2 rect.text{fill:none;stroke-width:0;}#mermaid-2 .icon-shape,#mermaid-2 .image-shape{background-color:white;text-align:center;}#mermaid-2 .icon-shape p,#mermaid-2 .image-shape p{background-color:white;padding:2px;}#mermaid-2 .icon-shape .label rect,#mermaid-2 .image-shape .label rect{opacity:0.5;background-color:white;fill:white;}#mermaid-2 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mermaid-2 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mermaid-2 .node .neo-node{stroke:#999;}#mermaid-2 [data-look="neo"].node rect,#mermaid-2 [data-look="neo"].cluster rect,#mermaid-2 [data-look="neo"].node polygon{stroke:url(#mermaid-2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-2 [data-look="neo"].swimlane.cluster rect{filter:none;}#mermaid-2 [data-look="neo"].node path{stroke:url(#mermaid-2-gradient);stroke-width:1px;}#mermaid-2 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-2 [data-look="neo"].node .neo-line path{stroke:#999;filter:none;}#mermaid-2 [data-look="neo"].node circle{stroke:url(#mermaid-2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-2 [data-look="neo"].node circle .state-start{fill:#000000;}#mermaid-2 [data-look="neo"].icon-shape .icon{fill:url(#mermaid-2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-2 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mermaid-2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-2 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}#mermaid-2 .llm&gt;*{fill:rgb(253, 241, 238)!important;stroke:rgb(217, 120, 95)!important;color:rgb(107, 42, 26)!important;}#mermaid-2 .llm span{fill:rgb(253, 241, 238)!important;stroke:rgb(217, 120, 95)!important;color:rgb(107, 42, 26)!important;}#mermaid-2 .llm tspan{fill:rgb(107, 42, 26)!important;}#mermaid-2 .node&gt;*{fill:rgb(238, 243, 250)!important;stroke:rgb(79, 122, 176)!important;color:rgb(31, 59, 92)!important;}#mermaid-2 .node span{fill:rgb(238, 243, 250)!important;stroke:rgb(79, 122, 176)!important;color:rgb(31, 59, 92)!important;}#mermaid-2 .node tspan{fill:rgb(31, 59, 92)!important;}</style><g><marker id="mermaid-2_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-2_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-2_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-2_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mermaid-2_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-2_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-2_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-2_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-2_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-2_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-2_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mermaid-2_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M213.219,65L226.734,65C240.25,65,267.281,65,297.863,71.261C328.445,77.521,362.577,90.043,379.643,96.303L396.71,102.564" id="mermaid-2-L_TU_RT_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_TU_RT_0" data-points="W3sieCI6MjEzLjIxODc1LCJ5Ijo2NX0seyJ4IjoyOTQuMzEyNSwieSI6NjV9LHsieCI6NDAwLjQ2NDg2MTUzODgzOTU2LCJ5IjoxMDMuOTQxMzg4NDYxMTYwNDR9XQ==" data-look="classic" marker-end="url(#mermaid-2_flowchart-v2-pointEnd)"></path><path d="M195.008,193L211.559,193C228.109,193,261.211,193,294.828,186.739C328.445,180.479,362.577,167.957,379.643,161.697L396.71,155.436" id="mermaid-2-L_FP_RT_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_FP_RT_0" data-points="W3sieCI6MTk1LjAwNzgxMjUsInkiOjE5M30seyJ4IjoyOTQuMzEyNSwieSI6MTkzfSx7IngiOjQwMC40NjQ4NjE1Mzg4Mzk1NiwieSI6MTU0LjA1ODYxMTUzODgzOTU2fV0=" data-look="classic" marker-end="url(#mermaid-2_flowchart-v2-pointEnd)"></path><path d="M527.444,94.303L537.393,88.419C547.343,82.536,567.242,70.768,595.824,64.884C624.406,59,661.672,59,698.938,59C736.203,59,773.469,59,795.602,59C817.734,59,824.734,59,828.234,59L831.734,59" id="mermaid-2-L_RT_FE_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_RT_FE_0" data-points="W3sieCI6NTI3LjQ0NDAxMzQ5NDg3NzgsInkiOjk0LjMwMzM4ODQ5NDg3Nzg1fSx7IngiOjU4Ny4xNDA2MjUsInkiOjU5fSx7IngiOjY5OC45Mzc1LCJ5Ijo1OX0seyJ4Ijo4MTAuNzM0Mzc1LCJ5Ijo1OX0seyJ4Ijo4MzUuNzM0Mzc1LCJ5Ijo1OX1d" data-look="classic" marker-end="url(#mermaid-2_flowchart-v2-pointEnd)"></path><path d="M527.444,163.697L537.393,169.581C547.343,175.464,567.242,187.232,580.691,193.116C594.141,199,601.141,199,604.641,199L608.141,199" id="mermaid-2-L_RT_IR_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_RT_IR_0" data-points="W3sieCI6NTI3LjQ0NDAxMzQ5NDg3NzgsInkiOjE2My42OTY2MTE1MDUxMjIxNX0seyJ4Ijo1ODcuMTQwNjI1LCJ5IjoxOTl9LHsieCI6NjEyLjE0MDYyNSwieSI6MTk5fV0=" data-look="classic" marker-end="url(#mermaid-2_flowchart-v2-pointEnd)"></path><path d="M785.734,199L789.901,199C794.068,199,802.401,199,818.181,199C833.961,199,857.188,199,868.801,199L880.414,199" id="mermaid-2-L_IR_RS_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_IR_RS_0" data-points="W3sieCI6Nzg1LjczNDM3NSwieSI6MTk5fSx7IngiOjgxMC43MzQzNzUsInkiOjE5OX0seyJ4Ijo4ODQuNDE0MDYyNSwieSI6MTk5fV0=" data-look="classic" marker-end="url(#mermaid-2_flowchart-v2-pointEnd)"></path><path d="M1044.609,59L1056.359,59C1068.109,59,1091.609,59,1115.497,63.916C1139.384,68.833,1163.659,78.666,1175.796,83.582L1187.933,88.498" id="mermaid-2-L_FE_CP_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_FE_CP_0" data-points="W3sieCI6MTA0NC42MDkzNzUsInkiOjU5fSx7IngiOjExMTUuMTA5Mzc1LCJ5Ijo1OX0seyJ4IjoxMTkxLjY0MDYyNSwieSI6OTB9XQ==" data-look="classic" marker-end="url(#mermaid-2_flowchart-v2-pointEnd)"></path><path d="M995.93,199L1015.793,199C1035.656,199,1075.383,199,1107.383,194.084C1139.384,189.167,1163.659,179.334,1175.796,174.418L1187.933,169.502" id="mermaid-2-L_RS_CP_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_RS_CP_0" data-points="W3sieCI6OTk1LjkyOTY4NzUsInkiOjE5OX0seyJ4IjoxMTE1LjEwOTM3NSwieSI6MTk5fSx7IngiOjExOTEuNjQwNjI1LCJ5IjoxNjh9XQ==" data-look="classic" marker-end="url(#mermaid-2_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel" transform="translate(294.3125, 65)"><g class="label" data-id="L_TU_RT_0" transform="translate(-56.09375, -24)"><foreignObject width="112.1875" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>commands<br>+ slot carryover</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(294.3125, 193)"><g class="label" data-id="L_FP_RT_0" transform="translate(-43.3359375, -12)"><foreignObject width="86.671875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>token check</p></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_RT_FE_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_RT_IR_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_IR_RS_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_FE_CP_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(1115.109375, 199)"><g class="label" data-id="L_RS_CP_0" transform="translate(-45.5, -24)"><foreignObject width="91" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>fact check<br>+ leak repair</p></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default llm " id="mermaid-2-flowchart-TU-0" data-look="classic" transform="translate(110.609375, 65)"><rect class="basic label-container" style="fill:#fdf1ee !important;stroke:#d9785f !important" x="-102.609375" y="-39" width="205.21875" height="78"></rect><g class="label" style="color:#6b2a1a !important" transform="translate(-72.609375, -24)"><rect></rect><foreignObject width="145.21875" height="48"><div style="color: rgb(107, 42, 26) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#6b2a1a !important" class="nodeLabel "><p>Input Understanding<br>(one LLM call)</p></span></div></foreignObject></g></g><g class="node default node " id="mermaid-2-flowchart-RT-1" data-look="classic" transform="translate(468.7734375, 129)"><polygon points="93.3671875,0 186.734375,-93.3671875 93.3671875,-186.734375 0,-93.3671875" class="label-container" transform="translate(-92.8671875, 93.3671875)" style="fill:#eef3fa !important;stroke:#4f7ab0 !important"></polygon><g class="label" style="color:#1f3b5c !important" transform="translate(-54.3671875, -24)"><rect></rect><foreignObject width="108.734375" height="48"><div style="color: rgb(31, 59, 92) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#1f3b5c !important" class="nodeLabel "><p>Router<br>(pure function)</p></span></div></foreignObject></g></g><g class="node default node " id="mermaid-2-flowchart-FP-2" data-look="classic" transform="translate(110.609375, 193)"><rect class="basic label-container" style="fill:#eef3fa !important;stroke:#4f7ab0 !important" x="-84.3984375" y="-39" width="168.796875" height="78"></rect><g class="label" style="color:#1f3b5c !important" transform="translate(-54.3984375, -24)"><rect></rect><foreignObject width="108.796875" height="48"><div style="color: rgb(31, 59, 92) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#1f3b5c !important" class="nodeLabel "><p>Fast Path<br>buttons / chips</p></span></div></foreignObject></g></g><g class="node default node " id="mermaid-2-flowchart-FE-5" data-look="classic" transform="translate(940.171875, 59)"><rect class="basic label-container" style="fill:#eef3fa !important;stroke:#4f7ab0 !important" x="-104.4375" y="-51" width="208.875" height="102"></rect><g class="label" style="color:#1f3b5c !important" transform="translate(-74.4375, -36)"><rect></rect><foreignObject width="148.875" height="72"><div style="color: rgb(31, 59, 92) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#1f3b5c !important" class="nodeLabel "><p>Flow Engine<br>subscribe / modify /<br>cancel / recommend</p></span></div></foreignObject></g></g><g class="node default node " id="mermaid-2-flowchart-IR-7" data-look="classic" transform="translate(698.9375, 199)"><rect class="basic label-container" style="fill:#eef3fa !important;stroke:#4f7ab0 !important" x="-86.796875" y="-39" width="173.59375" height="78"></rect><g class="label" style="color:#1f3b5c !important" transform="translate(-56.796875, -24)"><rect></rect><foreignObject width="113.59375" height="48"><div style="color: rgb(31, 59, 92) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#1f3b5c !important" class="nodeLabel "><p>Inquiry Runtime<br>parallel tools</p></span></div></foreignObject></g></g><g class="node default llm " id="mermaid-2-flowchart-RS-9" data-look="classic" transform="translate(940.171875, 199)"><rect class="basic label-container" style="fill:#fdf1ee !important;stroke:#d9785f !important" x="-55.7578125" y="-39" width="111.515625" height="78"></rect><g class="label" style="color:#6b2a1a !important" transform="translate(-25.7578125, -24)"><rect></rect><foreignObject width="51.515625" height="48"><div style="color: rgb(107, 42, 26) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#6b2a1a !important" class="nodeLabel "><p>Answer<br>(LLM)</p></span></div></foreignObject></g></g><g class="node default node " id="mermaid-2-flowchart-CP-11" data-look="classic" transform="translate(1287.921875, 129)"><rect class="basic label-container" style="fill:#eef3fa !important;stroke:#4f7ab0 !important" x="-102.3125" y="-39" width="204.625" height="78"></rect><g class="label" style="color:#1f3b5c !important" transform="translate(-72.3125, -24)"><rect></rect><foreignObject width="144.625" height="48"><div style="color: rgb(31, 59, 92) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#1f3b5c !important" class="nodeLabel "><p>Composer<br>text / card / button</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="mermaid-2-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="mermaid-2-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="mermaid-2-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="hsl(0, 0%, 83.3333333333%)" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(0, 0%, 88.9215686275%)" stop-opacity="1"></stop></linearGradient></svg></div><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Responsibility</th>
+<th>Explicitly excluded</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Input Understanding (one LLM call)</strong></td>
+<td>Extract and normalize intents and entities; mark references to previous values.</td>
+<td>Final product selection and policy decisions.</td>
+</tr>
+<tr>
+<td><strong>Router (pure function)</strong></td>
+<td>Choose the execution path using only structured commands and stored state.</td>
+<td>Reinterpreting the customer's raw utterance.</td>
+</tr>
+<tr>
+<td><strong>Flow Engine / Inquiry Runtime</strong></td>
+<td>Run subscription, modification, cancellation, and recommendation flows; execute lookup tools in parallel.</td>
+<td>Unconstrained policy decisions by the AI.</td>
+</tr>
+<tr>
+<td><strong>Response Composer</strong></td>
+<td>Assemble validated text, cards, and buttons.</td>
+<td>Overriding system decisions.</td>
+</tr>
+</tbody></table><ul>
+<li><strong>Contracts before implementation:</strong> Defined contracts and tests for eight command types, conversation state, button tokens, tool specifications, and UI commands before connecting the runtime. From then on, implementation meant fulfilling those contracts, so responsibilities never bled across stages.</li>
+<li><strong>Pure-function routing:</strong> Kept LLM and I/O calls out of the Router so identical commands and states always produce the same route. Routing could then be unit-tested deterministically.</li>
+<li><strong>Shadow testing before migration:</strong> Logged the new Router and fast-path decisions without using them in responses. Compared their decisions against the existing path before migrating all turns to the new engine.</li>
+<li><strong>Preventing stale button replay:</strong> Encrypted button and form tokens using AES-GCM, carrying session, business operation, stage, and expiry claims. After decryption, the claims are checked against the current state, so expired-stage and cross-session tokens are rejected, and tampered tokens fail decryption. This closes the server-side path for re-running a subscription or cancellation from a stale screen.</li>
+<li><strong>Bypassing the LLM for deterministic UI events:</strong> Treated fixed strings sent by buttons and chips as part of the UI contract. Only exact matches took the fast path, eliminating one LLM call and removing classification variability.</li>
+<li><strong>Injecting policy only when needed:</strong> Moved 14 answer policies—scattered across the prompt and frequently violated by the model—into a rule table in code. Input Understanding selects only policy keys; the backend confirms the turn is a policy question and injects the verbatim text of the matching rules into the response prompt as required policy. Judgments that need calculation, such as the latest allowed start date, are computed in code and passed as system decisions, and the fixed system prompt stays untouched so prompt caching still applies.</li>
+</ul><h3 id="input-contract-from-a-single-intent-to-a-list-of-commands">Input contract: from a single intent to a list of commands</h3><p>The original structure (<code>dev</code> branch) had no notion of commands.</p><ul>
+<li><strong>One intent per turn:</strong> The intent LLM picked one of <code>agent</code>/<code>subscribe</code>/<code>modify</code>/<code>cancel</code> plus a target product. Several requests in one utterance still collapsed into one intent.</li>
+<li><strong>A different extraction schema per flow:</strong> A flow-specific entity LLM then extracted slots such as dates and lines, along with <code>confirm</code> (consent) and <code>certainty</code>. Intent and entities took two LLM calls.</li>
+<li><strong>Actions hidden inside values:</strong> Actions such as resetting a slot or adding a line were encoded as sentinel strings like <code>'RESET'</code> and <code>['ADD']</code> inside slot values.</li>
+<li><strong>Everything else went to agent:</strong> Lookups and inquiries outside the four intents fell into <code>agent</code> and were left to the prompt and tool calls.</li>
+</ul><p>After finishing the feature analysis, I showed that <strong>one intent value carried both the business distinction (subscribe/change/cancel) and the action distinction (start, slot input, confirm, lookup)</strong>. Adding labels like "start subscription" or "start cancellation" would keep mixing flow-specific start commands with shared actions. So I redesigned the input LLM's output around commands, with one field per semantic dimension.</p><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Expresses</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>type</code></td>
+<td>Action to perform</td>
+<td>Start/resume flow, slot input, confirm/decline, cancel flow, lookup, clarification</td>
+</tr>
+<tr>
+<td><code>flow</code></td>
+<td>Specific business flow</td>
+<td>Subscribe, change, cancel, recommendation</td>
+</tr>
+<tr>
+<td><code>topics</code></td>
+<td>Targets of a lookup (18 types)</td>
+<td>Country rates, supported countries, product info, my subscriptions, data usage, policy FAQ</td>
+</tr>
+<tr>
+<td><code>request</code></td>
+<td>Nature of the utterance</td>
+<td>Execution, question, complaint, statement</td>
+</tr>
+</tbody></table><ul>
+<li><strong>One LLM call; multiple requests as a list:</strong> Instead of two calls (intent, then entities), one call returns structured JSON (re-interpreted once only on a contract violation), and multiple requests in one utterance become a list of commands.</li>
+<li><strong>One transactional flow per turn:</strong> Lookups run alongside a flow, but when different transactional flows arrive together (e.g., cancel + subscribe), none is executed and the customer is asked to make one request at a time. A subscription to several products starts with the first and holds the next as a suspended flow, resumed via [Continue].</li>
+<li><strong>A topic is the lookup route:</strong> Each topic maps in a code table to the tools to call, the entities required, and whether login is needed. The LLM only picks topics, never tools, and questions that used to fall into a vague policy/etc bucket got their own topics.</li>
+<li><strong>Path and flow chosen separately:</strong> Downstream processing uses <code>type</code> for the path and <code>flow</code> for the business flow; new flows keep the shared-action criteria intact.</li>
+<li><strong>Contract fixed in code:</strong> The output contract is defined as Pydantic models, and tests verify that the prompt examples parse against it.</li>
+<li><strong>Design basis:</strong> Drawing on an earlier VTT project, where small LLMs extracted structured data reliably when each field had a consistent semantic dimension, I proposed keeping the classification criteria independent.</li>
+</ul><h3 id="design-decision-code-not-the-llm-chooses-what-to-execute">Design decision: code, not the LLM, chooses what to execute</h3><p>The original agent node let the LLM pick which of its 10 tools to call (tool calling). In the redesign, the LLM emits only commands and topics, and a topic mapping table in code chooses the tools to run.</p><table>
+<thead>
+<tr>
+<th></th>
+<th>LLM chooses tools (before)</th>
+<th>Code chooses tools (redesign)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Same input, same behavior</td>
+<td>Not guaranteed</td>
+<td>Guaranteed; testable and reproducible</td>
+</tr>
+<tr>
+<td>Entering subscribe/change/cancel</td>
+<td>Entered via an LLM tool call</td>
+<td>Entered only after code checks the command and state</td>
+</tr>
+<tr>
+<td>Mandatory steps</td>
+<td>Can be skipped</td>
+<td>Never skipped</td>
+</tr>
+<tr>
+<td>LLM round trips</td>
+<td>Decide → result → decide again, per tool</td>
+<td>One interpretation call, one response call</td>
+</tr>
+<tr>
+<td>New request types</td>
+<td>Handled if tool descriptions are good</td>
+<td>Requires adding a mapping</td>
+</tr>
+<tr>
+<td>Debugging</td>
+<td>Hard to trace why a tool was called</td>
+<td>Only the command and topic need checking</td>
+</tr>
+</tbody></table><ul>
+<li><strong>A real skipped step:</strong> For lookups with no assigned tool (such as <code>etc</code>), the model sometimes answered without running knowledge search, so I made code run knowledge search first instead of leaving it to the model.</li>
+<li><strong>Criterion:</strong> If the work can be determined from the input, code decides; if not, the LLM does—but side effects such as subscription and cancellation are always code. Where the work cannot be enumerated in advance, such as what to search for in a policy or terms question, the LLM extracts the search query.</li>
+<li><strong>Cost and judgment:</strong> Every new request type needs a mapping, but on the same GPT-5.4 mini the pass rate rose from 89.8% to 94.8% and the multi-turn pass rate from 86.7% to 95.8% (see "Separating Model Effects from Engine Effects" below), which I judged worth the cost.</li>
+</ul><h2 id="the-backend-should-not-reinterpret-customer-utterances">The Backend Should Not Reinterpret Customer Utterances</h2><h3 id="problem">Problem</h3><p>Even when the LLM correctly normalized “Tokyo” to Japan or “one week” to seven days, backend post-processing removed the values because the literal strings did not appear in the original utterance. Customers then had to repeat information they had already provided. Although interpretation was delegated to the LLM, the backend effectively interpreted the same text a second time. Every new expression required more regular expressions and vocabulary lists, leaving inevitable gaps.</p><h3 id="solution">Solution</h3><ul>
+<li><strong>Redefined the responsibility boundary:</strong> Exposed the evidence needed for decisions as structured LLM output fields; the backend reads those fields rather than inspecting the original text.<ul>
+<li><strong>Request type:</strong> action, question, issue, or statement. For example, “How much would it cost to subscribe?” does not initiate a subscription flow.</li>
+<li><strong>Other fields:</strong> duration extensions, fields to modify, schedule shifts in days, product conditions (type, tier, plan), and excluded products.</li>
+</ul>
+</li>
+<li>Removed raw-text pattern matching based on verb lists, sentence endings, and city-to-country dictionaries.</li>
+<li><strong>Do not compensate for LLM errors with more post-processing:</strong> Added contrastive examples to prompts, tested whether example JSON parsed according to the contracts, and added real-LLM E2E cases.</li>
+<li>Documented this as a team engineering principle: update contracts, prompts, and tests together as part of the same change.</li>
+</ul><h2 id="from-production-log-analysis-to-multi-turn-architecture-redesign">From Production Log Analysis to Multi-Turn Architecture Redesign</h2><h3 id="1-classifying-production-logs-by-root-cause">1. Classifying production logs by root cause</h3><p>I classified the production logs under review into 12 root-cause categories.</p><ul>
+<li><strong>Repeated companion-number prompts:</strong> Customers traveling alone entered their own number into an optional companion-number field. Invalid values were automatically populated into the reopened form, causing the same failure repeatedly, and the system had no command for proceeding without a number.<ul>
+<li><strong>Fix:</strong> Clear the invalid slot; rewrite the error message to lead with the reason; add a “Subscribe without companion numbers” button; represent “no numbers” explicitly as an empty list in the contract.</li>
+</ul>
+</li>
+<li><strong>Repeated clarification buttons:</strong> Buttons sent strings the agent could not interpret, triggering the same clarification prompt again. Updated the buttons to send self-contained commands and fall back to a fixed service menu if a button response still led to clarification.</li>
+<li><strong>Responses inconsistent with workflow state:</strong> “I want to cancel” could generate a workflow-aborted message even when no operation was in progress. Made workflow-specific confirmation/cancellation commands valid only when the state contains a pending action they can address.</li>
+<li><strong>Conversation history misclassified as current intent:</strong> Suggestions in previous bot responses and stored history frequently affected the intent detected for the next turn.<ul>
+<li>A line-selection button label left in the conversation history was mistakenly extracted as the phone number to look up now.</li>
+<li>Incorrect bot responses were saved as history, fed back into subsequent turns, and reinforced the original error.</li>
+</ul>
+</li>
+</ul><p>The recurring pattern was <strong>cross-turn contamination: values from earlier turns were being mixed into the current request</strong>. Individual patches would not eliminate the underlying problem.</p><h3 id="2-root-cause-analysis">2. Root-cause analysis</h3><p>I rejected two apparent quick fixes: using regular expressions to check whether each extracted value appeared verbatim in the current utterance, and adding more prohibitions to the prompt. In the observed failures, specific field instructions had overridden general exclusion rules.</p><p>The architectural conclusion was straightforward: <strong>if the LLM must not use a value, do not include that value in its input.</strong></p><h3 id="3-carrying-context-through-structured-state-not-raw-conversation-history">3. Carrying context through structured state, not raw conversation history</h3><div class="mermaid"><svg id="mermaid-3" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 1222.640625px;" viewBox="0 0 1222.640625 355.21600341796875" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mermaid-3{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-3 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-3 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-3 .error-icon{fill:#552222;}#mermaid-3 .error-text{fill:#552222;stroke:#552222;}#mermaid-3 .edge-thickness-normal{stroke-width:1px;}#mermaid-3 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-3 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-3 .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-3 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-3 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-3 .marker{fill:#666;stroke:#666;}#mermaid-3 .marker.cross{stroke:#666;}#mermaid-3 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-3 p{margin:0;}#mermaid-3 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#000000;}#mermaid-3 .cluster-label text{fill:#333;}#mermaid-3 .cluster-label span{color:#333;}#mermaid-3 .cluster-label span p{background-color:transparent;}#mermaid-3 .label text,#mermaid-3 span{fill:#000000;color:#000000;}#mermaid-3 .node rect,#mermaid-3 .node circle,#mermaid-3 .node ellipse,#mermaid-3 .node polygon,#mermaid-3 .node path{fill:#eee;stroke:#999;stroke-width:1px;}#mermaid-3 .rough-node .label text,#mermaid-3 .node .label text,#mermaid-3 .image-shape .label,#mermaid-3 .icon-shape .label{text-anchor:middle;}#mermaid-3 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-3 .rough-node .label,#mermaid-3 .node .label,#mermaid-3 .image-shape .label,#mermaid-3 .icon-shape .label{text-align:center;}#mermaid-3 .node.clickable{cursor:pointer;}#mermaid-3 .root .anchor path{fill:#666!important;stroke-width:0;stroke:#666;}#mermaid-3 .arrowheadPath{fill:#333333;}#mermaid-3 .edgePath .path{stroke:#666;stroke-width:1px;}#mermaid-3 .flowchart-link{stroke:#666;fill:none;}#mermaid-3 .edgeLabel{background-color:white;text-align:center;}#mermaid-3 .edgeLabel p{background-color:white;}#mermaid-3 .edgeLabel rect{opacity:0.5;background-color:white;fill:white;}#mermaid-3 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#mermaid-3 .cluster rect{fill:hsl(0, 0%, 98.9215686275%);stroke:#707070;stroke-width:1px;}#mermaid-3 .cluster text{fill:#333;}#mermaid-3 .cluster span{color:#333;}#mermaid-3 .node .collapsed-indicator{fill:#707070;stroke:none;opacity:0.6;}#mermaid-3 .node .collapsed-separator{stroke:#707070;stroke-width:0.75px;}#mermaid-3 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(-160, 0%, 93.3333333333%);border:1px solid #707070;border-radius:2px;pointer-events:none;z-index:100;}#mermaid-3 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#mermaid-3 rect.text{fill:none;stroke-width:0;}#mermaid-3 .icon-shape,#mermaid-3 .image-shape{background-color:white;text-align:center;}#mermaid-3 .icon-shape p,#mermaid-3 .image-shape p{background-color:white;padding:2px;}#mermaid-3 .icon-shape .label rect,#mermaid-3 .image-shape .label rect{opacity:0.5;background-color:white;fill:white;}#mermaid-3 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mermaid-3 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mermaid-3 .node .neo-node{stroke:#999;}#mermaid-3 [data-look="neo"].node rect,#mermaid-3 [data-look="neo"].cluster rect,#mermaid-3 [data-look="neo"].node polygon{stroke:url(#mermaid-3-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-3 [data-look="neo"].swimlane.cluster rect{filter:none;}#mermaid-3 [data-look="neo"].node path{stroke:url(#mermaid-3-gradient);stroke-width:1px;}#mermaid-3 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-3 [data-look="neo"].node .neo-line path{stroke:#999;filter:none;}#mermaid-3 [data-look="neo"].node circle{stroke:url(#mermaid-3-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-3 [data-look="neo"].node circle .state-start{fill:#000000;}#mermaid-3 [data-look="neo"].icon-shape .icon{fill:url(#mermaid-3-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-3 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mermaid-3-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-3 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}#mermaid-3 .llm&gt;*{fill:rgb(253, 241, 238)!important;stroke:rgb(217, 120, 95)!important;color:rgb(107, 42, 26)!important;}#mermaid-3 .llm span{fill:rgb(253, 241, 238)!important;stroke:rgb(217, 120, 95)!important;color:rgb(107, 42, 26)!important;}#mermaid-3 .llm tspan{fill:rgb(107, 42, 26)!important;}#mermaid-3 .node&gt;*{fill:rgb(238, 243, 250)!important;stroke:rgb(79, 122, 176)!important;color:rgb(31, 59, 92)!important;}#mermaid-3 .node span{fill:rgb(238, 243, 250)!important;stroke:rgb(79, 122, 176)!important;color:rgb(31, 59, 92)!important;}#mermaid-3 .node tspan{fill:rgb(31, 59, 92)!important;}</style><g><marker id="mermaid-3_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-3_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-3_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-3_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mermaid-3_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-3_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-3_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-3_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-3_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-3_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-3_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mermaid-3_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M268,59L272.167,59C276.333,59,284.667,59,302.411,67.174C320.155,75.348,347.309,91.696,360.887,99.87L374.464,108.044" id="mermaid-3-L_U_TU_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_U_TU_0" data-points="W3sieCI6MjY4LCJ5Ijo1OX0seyJ4IjoyOTMsInkiOjU5fSx7IngiOjM3Ny44OTA4MDcwMzk0NTE1LCJ5IjoxMTAuMTA2NjIwNzg4NTc0MjJ9XQ==" data-look="classic" marker-end="url(#mermaid-3_flowchart-v2-pointEnd)"></path><path d="M245.5,239.213L253.417,239.213C261.333,239.213,277.167,239.213,298.661,231.039C320.155,222.865,347.309,206.518,360.887,198.344L374.464,190.17" id="mermaid-3-L_ST_TU_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_ST_TU_0" data-points="W3sieCI6MjQ1LjUsInkiOjIzOS4yMTMyNDE1NzcxNDg0NH0seyJ4IjoyOTMsInkiOjIzOS4yMTMyNDE1NzcxNDg0NH0seyJ4IjozNzcuODkwODA3MDM5NDUxNSwieSI6MTg4LjEwNjYyMDc4ODU3NDIyfV0=" data-look="classic" marker-end="url(#mermaid-3_flowchart-v2-pointEnd)"></path><path d="M567.344,149.107L588.167,149.107C608.99,149.107,650.635,149.107,691.641,154.954C732.646,160.801,773.012,172.495,793.194,178.342L813.377,184.189" id="mermaid-3-L_TU_RULE_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_TU_RULE_0" data-points="W3sieCI6NTY3LjM0Mzc1LCJ5IjoxNDkuMTA2NjIwNzg4NTc0MjJ9LHsieCI6NjkyLjI4MTI1LCJ5IjoxNDkuMTA2NjIwNzg4NTc0MjJ9LHsieCI6ODE3LjIxODc1LCJ5IjoxODUuMzAxOTc3MzM4MDg1MX1d" data-look="classic" marker-end="url(#mermaid-3_flowchart-v2-pointEnd)"></path><path d="M542.422,292.661L567.398,292.661C592.375,292.661,642.328,292.661,687.487,286.814C732.646,280.967,773.012,269.273,793.194,263.426L813.377,257.579" id="mermaid-3-L_SAVE_RULE_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_SAVE_RULE_0" data-points="W3sieCI6NTQyLjQyMTg3NSwieSI6MjkyLjY2MTMxNTkxNzk2ODc1fSx7IngiOjY5Mi4yODEyNSwieSI6MjkyLjY2MTMxNTkxNzk2ODc1fSx7IngiOjgxNy4yMTg3NSwieSI6MjU2LjQ2NTk1OTM2ODQ1Nzg1fV0=" data-look="classic" marker-end="url(#mermaid-3_flowchart-v2-pointEnd)"></path><path d="M1062.859,220.884L1067.026,220.884C1071.193,220.884,1079.526,220.884,1087.193,220.884C1094.859,220.884,1101.859,220.884,1105.359,220.884L1108.859,220.884" id="mermaid-3-L_RULE_RT_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_RULE_RT_0" data-points="W3sieCI6MTA2Mi44NTkzNzUsInkiOjIyMC44ODM5NjgzNTMyNzE0OH0seyJ4IjoxMDg3Ljg1OTM3NSwieSI6MjIwLjg4Mzk2ODM1MzI3MTQ4fSx7IngiOjExMTIuODU5Mzc1LCJ5IjoyMjAuODgzOTY4MzUzMjcxNDh9XQ==" data-look="classic" marker-end="url(#mermaid-3_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_U_TU_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_ST_TU_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(692.28125, 149.10662078857422)"><g class="label" data-id="L_TU_RULE_0" transform="translate(-99.9375, -24)"><foreignObject width="199.875" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>this turn's values<br>+ reference / reset markers</p></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_SAVE_RULE_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_RULE_RT_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default node " id="mermaid-3-flowchart-U-0" data-look="classic" transform="translate(138, 59)"><rect class="basic label-container" style="fill:#eef3fa !important;stroke:#4f7ab0 !important" x="-130" y="-51" width="260" height="102"></rect><g class="label" style="color:#1f3b5c !important" transform="translate(-100, -36)"><rect></rect><foreignObject width="200" height="72"><div style="color: rgb(31, 59, 92) !important; display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#1f3b5c !important" class="nodeLabel "><p>Utterance / button event<br>(bot confirmations as buttons only)</p></span></div></foreignObject></g></g><g class="node default llm " id="mermaid-3-flowchart-TU-1" data-look="classic" transform="translate(442.671875, 149.10662078857422)"><rect class="basic label-container" style="fill:#fdf1ee !important;stroke:#d9785f !important" x="-124.671875" y="-39" width="249.34375" height="78"></rect><g class="label" style="color:#6b2a1a !important" transform="translate(-94.671875, -24)"><rect></rect><foreignObject width="189.34375" height="48"><div style="color: rgb(107, 42, 26) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#6b2a1a !important" class="nodeLabel "><p>Input Understanding (LLM)<br>no raw history</p></span></div></foreignObject></g></g><g class="node default node " id="mermaid-3-flowchart-ST-2" data-look="classic" transform="translate(138, 239.21324157714844)"><path d="M0,15.808823529411764 a107.5,15.808823529411764 0,0,0 215,0 a107.5,15.808823529411764 0,0,0 -215,0 l0,126.80882352941177 a107.5,15.808823529411764 0,0,0 215,0 l0,-126.80882352941177" class="basic label-container outer-path" style="fill:#eef3fa !important;stroke:#4f7ab0 !important" label-offset-y="15.808823529411764" transform="translate(-107.5, -79.21323529411765)"></path><g class="label" style="color:#1f3b5c !important" transform="translate(-100, -38)"><rect></rect><foreignObject width="200" height="96"><div style="color: rgb(31, 59, 92) !important; display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#1f3b5c !important" class="nodeLabel "><p>Current state<br>operation / pending question /<br>field names, no values</p></span></div></foreignObject></g></g><g class="node default node " id="mermaid-3-flowchart-RULE-5" data-look="classic" transform="translate(940.0390625, 220.88396835327148)"><rect class="basic label-container" style="fill:#eef3fa !important;stroke:#4f7ab0 !important" x="-122.8203125" y="-39" width="245.640625" height="78"></rect><g class="label" style="color:#1f3b5c !important" transform="translate(-92.8203125, -24)"><rect></rect><foreignObject width="185.640625" height="48"><div style="color: rgb(31, 59, 92) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#1f3b5c !important" class="nodeLabel "><p>Carryover rules (backend)<br>group-level, current wins</p></span></div></foreignObject></g></g><g class="node default node " id="mermaid-3-flowchart-SAVE-6" data-look="classic" transform="translate(442.671875, 292.66131591796875)"><path d="M0,15.36979969183359 a99.75,15.36979969183359 0,0,0 199.5,0 a99.75,15.36979969183359 0,0,0 -199.5,0 l0,78.36979969183359 a99.75,15.36979969183359 0,0,0 199.5,0 l0,-78.36979969183359" class="basic label-container outer-path" style="fill:#eef3fa !important;stroke:#4f7ab0 !important" label-offset-y="15.36979969183359" transform="translate(-99.75, -54.55469953775039)"></path><g class="label" style="color:#1f3b5c !important" transform="translate(-92.25, -14)"><rect></rect><foreignObject width="184.5" height="48"><div style="color: rgb(31, 59, 92) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#1f3b5c !important" class="nodeLabel "><p>Earlier interpretations<br>last five turns, structured</p></span></div></foreignObject></g></g><g class="node default node " id="mermaid-3-flowchart-RT-9" data-look="classic" transform="translate(1163.5, 220.88396835327148)"><polygon points="50.640625,0 101.28125,-50.640625 50.640625,-101.28125 0,-50.640625" class="label-container" transform="translate(-50.140625, 50.640625)" style="fill:#eef3fa !important;stroke:#4f7ab0 !important"></polygon><g class="label" style="color:#1f3b5c !important" transform="translate(-23.640625, -12)"><rect></rect><foreignObject width="47.28125" height="24"><div style="color: rgb(31, 59, 92) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#1f3b5c !important" class="nodeLabel "><p>Router</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="mermaid-3-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="mermaid-3-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="mermaid-3-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="hsl(0, 0%, 83.3333333333%)" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(0, 0%, 88.9215686275%)" stop-opacity="1"></stop></linearGradient></svg></div><p><strong>Restricting LLM input to the current utterance and value-free state</strong></p><ul>
+<li>Removed raw history, rewritten requests from an upstream agent, previously extracted values, and bot messages.</li>
+<li>Passed only the active operation, pending question, and <strong>names of populated slots</strong> in state—never their values.</li>
+</ul><p><strong>Conditional carryover handled by backend code</strong></p><ul>
+<li>Retrieved values only from the last five turns of structured interpretations stored by the backend.</li>
+<li><strong>Explicit carryover matrix:</strong> Automatic carryover applies only to recommendations (destination, duration, party size) and to lookups that need a destination (destination), always as whole groups; if any field in a group appears in the current turn, only current values are used. Products and subscription/modification/cancellation values never carry over automatically—only through explicit references.</li>
+<li><strong>Explicit references:</strong> For “that product,” “there,” or “the same duration,” the LLM emitted a reference marker; the backend resolved the actual value.</li>
+<li><strong>Explicit resets:</strong> Utterances such as “I don't know the duration yet” set a dedicated field instructing the backend to discard the prior value.</li>
+<li>Excluded clarification and refusal turns from stored carryover context, preventing, for example, “What's the weather in Seoul?” from contaminating a later “Recommend a roaming plan.”</li>
+</ul><p><strong>Replacing raw-history dependencies with buttons and state</strong></p><p>Without raw history, utterances such as “yes,” “the second one,” and “what about Vietnam?” cannot always be interpreted on their own. Instead of reintroducing history, I redesigned how the bot asks questions.</p><ul>
+<li><strong>Use buttons for confirmations and suggestions:</strong> A plain “yes” only makes sense if the previous bot question is available. The bot now presents such choices as buttons/chips that emit self-contained commands, preserving the choice as a structured event instead of free text.</li>
+<li><strong>Resolve typed “yes” or “no” from state:</strong> When a confirmation is pending, pass its pending-step ID and interpret the reply as <code>confirm</code> or <code>deny</code>. When no question is pending, accept a typed reply to a suggestion only if exactly one suggestion chip was shown; store its acceptance-step ID (<code>shown.accept_step_id</code>) in state and handle “yes”/“no” like selecting that chip. Multiple suggestions never trigger this shortcut.</li>
+<li><strong>Track presented options:</strong> Store only product-list counts and labels in state; backend code resolves the actual product for “the second one.”</li>
+<li><strong>Resolve elliptical follow-ups:</strong> For “what about Vietnam?”, pass only the type of lookup actually answered in the previous turn.</li>
+</ul><p>As a result, the LLM extracts intents and entities from the current utterance and value-free state, while the backend handles continuity entirely through structured history. This extends the slot-based entity carryover architecture I had built for the Weather Agent to include roaming workflow steps, confirmations, and clarification states.</p><h3 id="4-verification-before-migration">4. Verification before migration</h3><ul>
+<li>Added a feature flag to switch between raw-history and isolated-history modes, evaluated both on identical E2E suites, and migrated after comparison.</li>
+<li>Only one elliptical-question case regressed under isolation; I fixed it by passing the prior lookup type in state. I also fixed an existing bug that split a recommended destination string into individual characters.</li>
+</ul><table>
+<thead>
+<tr>
+<th>Validation suite</th>
+<th class="align-right">Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>History contamination</td>
+<td class="align-right"><strong>168/168</strong></td>
+</tr>
+<tr>
+<td>Multi-turn regression</td>
+<td class="align-right"><strong>126/126</strong></td>
+</tr>
+<tr>
+<td>Improvement cases</td>
+<td class="align-right"><strong>176/176</strong></td>
+</tr>
+<tr>
+<td>Platform multi-turn</td>
+<td class="align-right"><strong>24/24</strong></td>
+</tr>
+</tbody></table><ul>
+<li>Designed the history-contamination suite to inspect raw LLM outputs at the field-path, numeric-string, and text levels. It remains reusable whenever new extraction fields are introduced.</li>
+</ul><h2 id="verifying-ai-responses-against-system-decisions">Verifying AI Responses Against System Decisions</h2><p><strong>Fact-level response validation</strong></p><ul>
+<li>Instead of parsing generated response sentences with regular expressions, required the response LLM to emit a structured list of the claims it made: country support, promotion status, subscription status, fee calculations, real-time connectivity assertions, start-date restrictions, and plan benefits.</li>
+<li>Where code already holds the decision (destination coverage for the subscribed product, fee calculation targets), treated a missing claim itself as an omission and appended the system decision or replaced the answer with a code-computed one.</li>
+<li>Compared claims against authoritative system decisions. When a contradiction occurred, removed or replaced the offending sentence and any inconsistent product cards with system-approved wording.</li>
+<li>Generated product cards from lookup results in code, not LLM output, keeping displayed cards consistent with their source data.</li>
+</ul><p><strong>Three-stage structured-content leakage recovery</strong></p><p>Strict structured output enforces the top-level JSON schema but cannot prevent JSON snippets or code blocks from appearing inside a <code>text</code> field.</p><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Action</th>
+<th>Acceptance condition</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1.&nbsp;Extract</strong></td>
+<td>Keep only valid response text preceding the leaked structure.</td>
+<td>Valid response text remains.</td>
+</tr>
+<tr>
+<td><strong>2.&nbsp;Rewrite</strong></td>
+<td>Call an LLM to fix formatting only.</td>
+<td>Rewritten length is between 0.5× and 1.5× the original.</td>
+</tr>
+<tr>
+<td><strong>3.&nbsp;Truncate</strong></td>
+<td>Cut the output immediately before the leaked structure.</td>
+<td>Last resort.</td>
+</tr>
+</tbody></table><ul>
+<li>Revalidated the recovered text and its corresponding list of claims against system decisions, preventing recovery from bypassing factual checks.</li>
+<li>Kept raw downstream-system responses (including internal error codes) in logs only and generated customer-facing messages from structured values. Tests verified that internal messages could not leak to customers.</li>
+<li>Encoded interpretation-stage inputs as JSON to prevent spoofed delimiters within customer utterances, and blocked requests for JSON/code-formatted outputs with input guardrails.</li>
+</ul><h2 id="production-reliability">Production Reliability</h2><h3 id="graceful-shutdown-without-losing-streams-during-deployments">Graceful shutdown without losing streams during deployments</h3><p>The <code>/talk</code> endpoint returned its initial response before continuing to stream through Event Hubs in the background. On deployment <code>SIGTERM</code>, these background tasks were not tracked, so streams could stop silently.</p><ul>
+<li>Registered background tasks with strong references to prevent premature garbage collection, and logged unhandled exceptions.</li>
+<li>During FastAPI lifespan shutdown, drained in-flight tasks for 20 seconds; on timeout, propagated cancellation <strong>only once per task</strong>. This prevented a second cancellation from interrupting cleanup inside a generator's <code>finally</code> block.</li>
+<li>Kept shared HTTP sessions open until in-flight cleanup finished, but blocked new sessions from being created.</li>
+<li><strong>Explicit shutdown budget:</strong> Azure Container Apps grace period (30 s) &gt; drain (20 s) + cancellation confirmation (5 s), allowing cleanup before <code>SIGKILL</code>.</li>
+<li>Separated the timeout for publishing streaming chunks (5 s) from that for terminal events (13 s). Event Hubs outages were classified as stream failures; payload rejection was handled without terminating the stream.</li>
+<li>Locked down shutdown and cancellation scenarios with unit tests.</li>
+</ul><h3 id="deterministic-event-hubs-partition-routing">Deterministic Event Hubs partition routing</h3><p>Partition selection originally used Python's <code>hash(transaction_id)</code>. Python randomizes string-hash seeds across processes (<code>PYTHONHASHSEED</code>), so the same transaction could be routed to different partitions by different workers or pods.</p><ul>
+<li>Replaced it with deterministic SHA-256 hashing, ensuring the same transaction always maps to the same partition regardless of process.</li>
+<li>Moved the partition count from a hardcoded constant to an environment variable consistent with the deployment manifest, preventing divergence from infrastructure configuration.</li>
+</ul><h2 id="measurement-and-reproduction-tools">Measurement and Reproduction Tools</h2><ul>
+<li><strong>Production-log replay:</strong> Parsed production requests stored in varied formats (JSON, Python dict representations, truncated data, and double-wrapped records). When traces were unavailable, reconstructed conversations from state history to reproduce production failures locally.</li>
+<li><strong>Turn-level observability:</strong> Logged LLM and tool call counts, state size, and first-emission timestamps as trace fields; aggregated them with Application Insights analysis scripts.</li>
+<li><strong>Stronger E2E assertions:</strong> Checked workflow state (including whether a flow had started) and forbidden LLM output fields in addition to response text. Found a test-evaluator defect that incorrectly counted system errors as PASS and fixed it so system errors always count as FAIL.</li>
+<li><strong>Version comparison tool:</strong> Ran the same cases in parallel against multiple configurations (commit/model/deployment) and compared turn outcomes, token usage, latency, and prompt-cache hit rates across <strong>3,896 turns</strong>.<ul>
+<li>Used it to measure a prompt-reordering experiment (moving static catalogs earlier and the current time into a user message): interpretation-stage cache hit rate <strong>94.2% → 94.8%</strong> and response-stage rate <strong>62.1% → 62.3%</strong>. Quantified the small gains and adjusted follow-up priorities accordingly.</li>
+</ul>
+</li>
+</ul><h2 id="separating-model-effects-from-engine-effects">Separating Model Effects from Engine Effects</h2><p>A before/after comparison in which both the model and the engine changed cannot show which change caused what. I therefore used the version comparison tool to run three configurations on the same cases at the same time, with a middle configuration that changes only the model.</p><ul>
+<li><strong>Sample:</strong> 2,116 turns (263 multi-turn)</li>
+<li><strong>Scoring:</strong> Rule-based checks on state, flow, and forbidden output; turns paired across configurations and tested with exact McNemar tests.</li>
+</ul><table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th class="align-right">Pass rate</th>
+<th class="align-right">Multi-turn pass rate</th>
+<th class="align-right">Estimated cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GPT-5.2 + original engine</td>
+<td class="align-right">90.0%</td>
+<td class="align-right">85.9%</td>
+<td class="align-right">$56.91</td>
+</tr>
+<tr>
+<td>GPT-5.4 mini + original engine</td>
+<td class="align-right">89.8%</td>
+<td class="align-right">86.7%</td>
+<td class="align-right">$22.08</td>
+</tr>
+<tr>
+<td>GPT-5.4 mini + redesigned engine</td>
+<td class="align-right"><strong>94.8%</strong></td>
+<td class="align-right"><strong>95.8%</strong></td>
+<td class="align-right"><strong>$15.06</strong></td>
+</tr>
+</tbody></table><table>
+<thead>
+<tr>
+<th>Comparison</th>
+<th>Pass rate</th>
+<th class="align-right">Turns passing only before / only after</th>
+<th class="align-right">p (overall / multi-turn)</th>
+<th class="align-right">Estimated cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Model only</td>
+<td>90.0% → 89.8% (not significant)</td>
+<td class="align-right">13 / 8</td>
+<td class="align-right">0.38 / 0.69</td>
+<td class="align-right">-61.2%</td>
+</tr>
+<tr>
+<td>Engine only</td>
+<td>89.8% → 94.8%</td>
+<td class="align-right">6 / 113</td>
+<td class="align-right">≈1 × 10⁻²⁶ / ≈1 × 10⁻⁷</td>
+<td class="align-right">-31.8%</td>
+</tr>
+<tr>
+<td>Both</td>
+<td>90.0% → 94.8%</td>
+<td class="align-right">8 / 110</td>
+<td class="align-right">≈5 × 10⁻²⁴ / ≈3 × 10⁻⁸</td>
+<td class="align-right">-73.5%</td>
+</tr>
+</tbody></table><ul>
+<li><strong>Quality gains came from the engine redesign.</strong> Changing only the model made no significant difference; with GPT-5.4 mini held constant, the redesigned engine raised the pass rate from 89.8% to 94.8% and the multi-turn pass rate from 86.7% to 95.8%. None of the 263 multi-turn turns regressed relative to the original engine.</li>
+<li><strong>Both changes reduced cost.</strong> The model migration cut estimated cost by 61.2%, and the redesign cut a further 31.8% on the same model. The redesigned engine actually sends more input tokens per turn (24.8K → 33.7K), but its prompt cache hit rate rose from 62% to 88%.</li>
+<li><strong>Why a model-only migration could not ship:</strong> These pass rates come from rule-based checks, which do not judge response appropriateness. In a separate staging evaluation (September 30) scored by an LLM judge, swapping only the model on the production engine dropped multi-turn appropriateness from 0.985 to 0.893 and paraphrase stability from 32/43 to 27/43.</li>
+</ul><blockquote>
+<p>If the LLM should not see a value, remove it from the input instead of adding prompt prohibitions. If a conversation requires raw history to interpret a choice, redesign the interaction so the choice is structured from the start. Once interpretation is delegated to the LLM, the backend should consume explicit evidence through a contract—not guess at the original wording again.</p>
+</blockquote><hr></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="project-block"><h1 id="2-viettel-tammi-ai-speaker--weather-agent-development" class="project-title">Viettel Tammi AI Speaker | Weather Agent Development</h1><p><strong>October 2025 – August 2026</strong><br><code>Node.js</code> <code>TypeScript</code> <code>LangChain</code> <code>LangGraph</code> <code>GPT</code> <code>Gemini</code> <code>Gemma</code> <code>Redis</code> <code>PostgreSQL</code> <code>Kubernetes</code></p><dl class="project-meta"><dt>Period</dt><dd>October 2025 – August 2026</dd><dt>Team</dt><dd>Four engineers across the integrated agent platform</dd><dt>Scope</dt><dd>Sole ownership of Weather Agent architecture and implementation, temporal entity schema and interpretation pipeline, location normalization, external APIs, LLM responses, SSE streaming, error handling, and concurrency</dd></dl><p>I independently built a Weather Agent for a Vietnamese voice AI service supporting Korean, English, and Vietnamese. The agent interprets weather requests, combines external weather APIs with LLMs, and delivers text, speech, and card-based responses. I migrated the existing handler to a LangGraph-based agent and redesigned the temporal entity schema and interpretation pipeline through four major iterations.</p><blockquote>
+<p><strong>Key design decision:</strong> The more calculations and decisions assigned to the LLM, the more natural—but less reproducible—the outputs become. The LLM should extract expressions as they appear in the user's utterance; deterministic backend code should handle date calculations, range resolution, data selection, and consistency.</p>
+</blockquote><h2 id="project-details-1">Project Details</h2><ul>
+<li><strong>Role:</strong> Sole architect and end-to-end implementer of the Weather Agent.</li>
+<li><strong>Contribution:</strong> 280 personal commits; 22 weather-domain module files; 16 unit-test spec files with 170+ test cases.</li>
+<li><strong>Validation:</strong> Stage-level contract tests, temporal regression matrix, golden sets, and multilingual regression tests.</li>
+<li><strong>Key results:</strong> Reduced LLM input by up to <strong>99.5%</strong>, extraction output tokens by <strong>55.8%</strong>, average extraction latency by <strong>15%</strong>, external API latency by <strong>84.2%</strong>, and time to first token (TTFT) by <strong>40.7%</strong>.</li>
+</ul><h2 id="problems-1">Problems</h2><ul>
+<li>LLM-calculated dates could resolve to different ranges for the same question.</li>
+<li>Similar expressions needed distinct semantics: “three days from now” versus “for the next three days,” and “from 7” versus “after 7.”</li>
+<li>Temporal expressions differed across Korean, English, and Vietnamese.</li>
+<li>Large raw API responses increased cost and latency and contaminated answers with irrelevant values.</li>
+<li>Cards and natural-language responses could show inconsistent values.</li>
+<li>Tasks continued after client disconnection, and parallel execution paths intermittently mutated shared state.</li>
+</ul><hr><h2 id="processing-flow">Processing Flow</h2><div class="mermaid"><svg id="mermaid-4" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 951.453125px;" viewBox="0 0 951.453125 362" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mermaid-4{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-4 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-4 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-4 .error-icon{fill:#552222;}#mermaid-4 .error-text{fill:#552222;stroke:#552222;}#mermaid-4 .edge-thickness-normal{stroke-width:1px;}#mermaid-4 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-4 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-4 .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-4 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-4 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-4 .marker{fill:#666;stroke:#666;}#mermaid-4 .marker.cross{stroke:#666;}#mermaid-4 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-4 p{margin:0;}#mermaid-4 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#000000;}#mermaid-4 .cluster-label text{fill:#333;}#mermaid-4 .cluster-label span{color:#333;}#mermaid-4 .cluster-label span p{background-color:transparent;}#mermaid-4 .label text,#mermaid-4 span{fill:#000000;color:#000000;}#mermaid-4 .node rect,#mermaid-4 .node circle,#mermaid-4 .node ellipse,#mermaid-4 .node polygon,#mermaid-4 .node path{fill:#eee;stroke:#999;stroke-width:1px;}#mermaid-4 .rough-node .label text,#mermaid-4 .node .label text,#mermaid-4 .image-shape .label,#mermaid-4 .icon-shape .label{text-anchor:middle;}#mermaid-4 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-4 .rough-node .label,#mermaid-4 .node .label,#mermaid-4 .image-shape .label,#mermaid-4 .icon-shape .label{text-align:center;}#mermaid-4 .node.clickable{cursor:pointer;}#mermaid-4 .root .anchor path{fill:#666!important;stroke-width:0;stroke:#666;}#mermaid-4 .arrowheadPath{fill:#333333;}#mermaid-4 .edgePath .path{stroke:#666;stroke-width:1px;}#mermaid-4 .flowchart-link{stroke:#666;fill:none;}#mermaid-4 .edgeLabel{background-color:white;text-align:center;}#mermaid-4 .edgeLabel p{background-color:white;}#mermaid-4 .edgeLabel rect{opacity:0.5;background-color:white;fill:white;}#mermaid-4 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#mermaid-4 .cluster rect{fill:hsl(0, 0%, 98.9215686275%);stroke:#707070;stroke-width:1px;}#mermaid-4 .cluster text{fill:#333;}#mermaid-4 .cluster span{color:#333;}#mermaid-4 .node .collapsed-indicator{fill:#707070;stroke:none;opacity:0.6;}#mermaid-4 .node .collapsed-separator{stroke:#707070;stroke-width:0.75px;}#mermaid-4 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(-160, 0%, 93.3333333333%);border:1px solid #707070;border-radius:2px;pointer-events:none;z-index:100;}#mermaid-4 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#mermaid-4 rect.text{fill:none;stroke-width:0;}#mermaid-4 .icon-shape,#mermaid-4 .image-shape{background-color:white;text-align:center;}#mermaid-4 .icon-shape p,#mermaid-4 .image-shape p{background-color:white;padding:2px;}#mermaid-4 .icon-shape .label rect,#mermaid-4 .image-shape .label rect{opacity:0.5;background-color:white;fill:white;}#mermaid-4 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mermaid-4 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mermaid-4 .node .neo-node{stroke:#999;}#mermaid-4 [data-look="neo"].node rect,#mermaid-4 [data-look="neo"].cluster rect,#mermaid-4 [data-look="neo"].node polygon{stroke:url(#mermaid-4-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-4 [data-look="neo"].swimlane.cluster rect{filter:none;}#mermaid-4 [data-look="neo"].node path{stroke:url(#mermaid-4-gradient);stroke-width:1px;}#mermaid-4 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-4 [data-look="neo"].node .neo-line path{stroke:#999;filter:none;}#mermaid-4 [data-look="neo"].node circle{stroke:url(#mermaid-4-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-4 [data-look="neo"].node circle .state-start{fill:#000000;}#mermaid-4 [data-look="neo"].icon-shape .icon{fill:url(#mermaid-4-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-4 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mermaid-4-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mermaid-4 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}#mermaid-4 .llm&gt;*{fill:rgb(253, 241, 238)!important;stroke:rgb(217, 120, 95)!important;color:rgb(107, 42, 26)!important;}#mermaid-4 .llm span{fill:rgb(253, 241, 238)!important;stroke:rgb(217, 120, 95)!important;color:rgb(107, 42, 26)!important;}#mermaid-4 .llm tspan{fill:rgb(107, 42, 26)!important;}#mermaid-4 .node&gt;*{fill:rgb(238, 243, 250)!important;stroke:rgb(79, 122, 176)!important;color:rgb(31, 59, 92)!important;}#mermaid-4 .node span{fill:rgb(238, 243, 250)!important;stroke:rgb(79, 122, 176)!important;color:rgb(31, 59, 92)!important;}#mermaid-4 .node tspan{fill:rgb(31, 59, 92)!important;}</style><g><marker id="mermaid-4_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-4_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-4_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-4_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mermaid-4_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-4_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-4_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-4_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-4_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-4_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-4_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mermaid-4_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M475.727,156L475.727,160.167C475.727,164.333,475.727,172.667,475.727,180.333C475.727,188,475.727,195,475.727,198.5L475.727,202" id="mermaid-4-L_I_O_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_I_O_0" data-points="W3sieCI6NDc1LjcyNjU2MjUsInkiOjE1Nn0seyJ4Ijo0NzUuNzI2NTYyNSwieSI6MTgxfSx7IngiOjQ3NS43MjY1NjI1LCJ5IjoyMDZ9XQ==" data-look="classic" marker-end="url(#mermaid-4_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_I_O_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g></g><g class="nodes"><g class="root" transform="translate(9.203125, 198)"><g class="clusters"><g class="cluster " id="mermaid-4-O" data-look="classic"><rect style="fill:#fafafa !important;stroke:#d0d7e2 !important" x="8" y="8" width="917.046875" height="148"></rect><g class="cluster-label " transform="translate(332.3671875, 8)"><foreignObject width="268.3125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel "><p>Response: data → text / voice / card</p></span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M165.375,82L171.625,82C177.875,82,190.375,82,202.208,82C214.042,82,225.208,82,230.792,82L236.375,82" id="mermaid-4-L_F_S_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_F_S_0" data-points="W3sieCI6MTY1LjM3NSwieSI6ODJ9LHsieCI6MjAyLjg3NSwieSI6ODJ9LHsieCI6MjQwLjM3NSwieSI6ODJ9XQ==" data-look="classic" marker-end="url(#mermaid-4_flowchart-v2-pointEnd)"></path><path d="M421.125,82L427.375,82C433.625,82,446.125,82,457.958,82C469.792,82,480.958,82,486.542,82L492.125,82" id="mermaid-4-L_S_A_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_S_A_0" data-points="W3sieCI6NDIxLjEyNSwieSI6ODJ9LHsieCI6NDU4LjYyNSwieSI6ODJ9LHsieCI6NDk2LjEyNSwieSI6ODJ9XQ==" data-look="classic" marker-end="url(#mermaid-4_flowchart-v2-pointEnd)"></path><path d="M678.141,82L684.391,82C690.641,82,703.141,82,714.974,82C726.807,82,737.974,82,743.557,82L749.141,82" id="mermaid-4-L_A_B_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_B_0" data-points="W3sieCI6Njc4LjE0MDYyNSwieSI6ODJ9LHsieCI6NzE1LjY0MDYyNSwieSI6ODJ9LHsieCI6NzUzLjE0MDYyNSwieSI6ODJ9XQ==" data-look="classic" marker-end="url(#mermaid-4_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_F_S_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_S_A_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_A_B_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default node " id="mermaid-4-flowchart-F-4" data-look="classic" transform="translate(105.4375, 82)"><rect class="basic label-container" style="fill:#eef3fa !important;stroke:#4f7ab0 !important" x="-59.9375" y="-39" width="119.875" height="78"></rect><g class="label" style="color:#1f3b5c !important" transform="translate(-29.9375, -24)"><rect></rect><foreignObject width="59.875" height="48"><div style="color: rgb(31, 59, 92) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#1f3b5c !important" class="nodeLabel "><p>Parallel<br>API calls</p></span></div></foreignObject></g></g><g class="node default node " id="mermaid-4-flowchart-S-5" data-look="classic" transform="translate(330.75, 82)"><rect class="basic label-container" style="fill:#eef3fa !important;stroke:#4f7ab0 !important" x="-90.375" y="-39" width="180.75" height="78"></rect><g class="label" style="color:#1f3b5c !important" transform="translate(-60.375, -24)"><rect></rect><foreignObject width="120.75" height="48"><div style="color: rgb(31, 59, 92) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#1f3b5c !important" class="nodeLabel "><p>Select requested<br>data only</p></span></div></foreignObject></g></g><g class="node default llm " id="mermaid-4-flowchart-A-6" data-look="classic" transform="translate(587.1328125, 82)"><rect class="basic label-container" style="fill:#fdf1ee !important;stroke:#d9785f !important" x="-91.0078125" y="-39" width="182.015625" height="78"></rect><g class="label" style="color:#6b2a1a !important" transform="translate(-61.0078125, -24)"><rect></rect><foreignObject width="122.015625" height="48"><div style="color: rgb(107, 42, 26) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#6b2a1a !important" class="nodeLabel "><p>Generate answer<br>(LLM)</p></span></div></foreignObject></g></g><g class="node default node " id="mermaid-4-flowchart-B-7" data-look="classic" transform="translate(820.34375, 82)"><rect class="basic label-container" style="fill:#eef3fa !important;stroke:#4f7ab0 !important" x="-67.203125" y="-39" width="134.40625" height="78"></rect><g class="label" style="color:#1f3b5c !important" transform="translate(-37.203125, -24)"><rect></rect><foreignObject width="74.40625" height="48"><div style="color: rgb(31, 59, 92) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#1f3b5c !important" class="nodeLabel "><p>Text + TTS<br>+ card</p></span></div></foreignObject></g></g></g></g><g class="root" transform="translate(0, 0)"><g class="clusters"><g class="cluster " id="mermaid-4-I" data-look="classic"><rect style="fill:#fafafa !important;stroke:#d0d7e2 !important" x="8" y="8" width="935.453125" height="148"></rect><g class="cluster-label " transform="translate(329.0859375, 8)"><foreignObject width="293.28125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel "><p>Interpretation: utterance → query range</p></span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M215.906,82L222.156,82C228.406,82,240.906,82,252.74,82C264.573,82,275.74,82,281.323,82L286.906,82" id="mermaid-4-L_E_V_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_E_V_0" data-points="W3sieCI6MjE1LjkwNjI1LCJ5Ijo4Mn0seyJ4IjoyNTMuNDA2MjUsInkiOjgyfSx7IngiOjI5MC45MDYyNSwieSI6ODJ9XQ==" data-look="classic" marker-end="url(#mermaid-4_flowchart-v2-pointEnd)"></path><path d="M408.828,82L415.078,82C421.328,82,433.828,82,445.661,82C457.495,82,468.661,82,474.245,82L479.828,82" id="mermaid-4-L_V_P_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_V_P_0" data-points="W3sieCI6NDA4LjgyODEyNSwieSI6ODJ9LHsieCI6NDQ2LjMyODEyNSwieSI6ODJ9LHsieCI6NDgzLjgyODEyNSwieSI6ODJ9XQ==" data-look="classic" marker-end="url(#mermaid-4_flowchart-v2-pointEnd)"></path><path d="M661.828,82L668.078,82C674.328,82,686.828,82,698.661,82C710.495,82,721.661,82,727.245,82L732.828,82" id="mermaid-4-L_P_R_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_P_R_0" data-points="W3sieCI6NjYxLjgyODEyNSwieSI6ODJ9LHsieCI6Njk5LjMyODEyNSwieSI6ODJ9LHsieCI6NzM2LjgyODEyNSwieSI6ODJ9XQ==" data-look="classic" marker-end="url(#mermaid-4_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_E_V_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_V_P_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_P_R_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default llm " id="mermaid-4-flowchart-E-0" data-look="classic" transform="translate(130.703125, 82)"><rect class="basic label-container" style="fill:#fdf1ee !important;stroke:#d9785f !important" x="-85.203125" y="-39" width="170.40625" height="78"></rect><g class="label" style="color:#6b2a1a !important" transform="translate(-55.203125, -24)"><rect></rect><foreignObject width="110.40625" height="48"><div style="color: rgb(107, 42, 26) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#6b2a1a !important" class="nodeLabel "><p>Extract explicit<br>meaning (LLM)</p></span></div></foreignObject></g></g><g class="node default node " id="mermaid-4-flowchart-V-1" data-look="classic" transform="translate(349.8671875, 82)"><rect class="basic label-container" style="fill:#eef3fa !important;stroke:#4f7ab0 !important" x="-58.9609375" y="-39" width="117.921875" height="78"></rect><g class="label" style="color:#1f3b5c !important" transform="translate(-28.9609375, -24)"><rect></rect><foreignObject width="57.921875" height="48"><div style="color: rgb(31, 59, 92) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#1f3b5c !important" class="nodeLabel "><p>Parse +<br>validate</p></span></div></foreignObject></g></g><g class="node default node " id="mermaid-4-flowchart-P-2" data-look="classic" transform="translate(572.828125, 82)"><rect class="basic label-container" style="fill:#eef3fa !important;stroke:#4f7ab0 !important" x="-89" y="-39" width="178" height="78"></rect><g class="label" style="color:#1f3b5c !important" transform="translate(-59, -24)"><rect></rect><foreignObject width="118" height="48"><div style="color: rgb(31, 59, 92) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#1f3b5c !important" class="nodeLabel "><p>Query plan<br>priority + source</p></span></div></foreignObject></g></g><g class="node default node " id="mermaid-4-flowchart-R-3" data-look="classic" transform="translate(821.390625, 82)"><rect class="basic label-container" style="fill:#eef3fa !important;stroke:#4f7ab0 !important" x="-84.5625" y="-39" width="169.125" height="78"></rect><g class="label" style="color:#1f3b5c !important" transform="translate(-54.5625, -24)"><rect></rect><foreignObject width="109.125" height="48"><div style="color: rgb(31, 59, 92) !important; display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#1f3b5c !important" class="nodeLabel "><p>Local timezone<br>+ range</p></span></div></foreignObject></g></g></g></g></g></g></g><defs><filter id="mermaid-4-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="mermaid-4-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="mermaid-4-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="hsl(0, 0%, 83.3333333333%)" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(0, 0%, 88.9215686275%)" stop-opacity="1"></stop></linearGradient></svg></div><h2 id="modeling-query-scope-separately-from-requested-attributes">Modeling Query Scope Separately from Requested Attributes</h2><p>The original intents (<code>current</code>, <code>daily</code>, <code>airquality</code>, <code>temperature</code>, and others) mixed time range with weather attributes, so <code>temperature</code> alone could not determine how far ahead to query.</p><ul>
+<li><strong>Intent:</strong> Query scope, such as current, daily, or weekly.</li>
+<li><strong>Entity:</strong> Requested attributes, such as temperature or air quality.</li>
+</ul><p>I proposed separating the two so their combination selects the required APIs and data fields. The design was adopted into the classification scheme, making it easier to connect classification results to the actual data query.</p><h2 id="redesigning-temporal-meaning-as-independent-dimensions">Redesigning Temporal Meaning as Independent Dimensions</h2><h3 id="schema-evolution-moving-computation-out-of-the-llm">Schema evolution: moving computation out of the LLM</h3><p>Versions v0–v5 are not a linear record of refining a schema against one fixed model. During development, we moved from GPT-5.4 to GPT-5.4 mini, Gemini 3.5 Flash, Gemma, and back to GPT-5.4; differences in reasoning and structured-output behavior exposed regressions. We later changed the output format to sparse JSON as well. These versions capture how we moved brittle inferences into backend code as model and output behavior changed. The model switches do not map one-to-one to schema versions; each design was revalidated across changing models and output conditions.</p><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Design</th>
+<th>Limitation discovered</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>v0</strong></td>
+<td>LLM read the current time and computed offsets such as <code>hoursAhead</code> and <code>daysAhead</code>.</td>
+<td>Timezone/date arithmetic errors propagated directly to output; results varied between calls.</td>
+</tr>
+<tr>
+<td><strong>v1</strong></td>
+<td>Removed the current time from LLM input and fixed the server reference time to UTC.</td>
+<td>The LLM still calculated numeric offsets such as “how many days ahead.”</td>
+</tr>
+<tr>
+<td><strong>v2</strong></td>
+<td>Separated fields that preserve the original expression: relative time, specific time, relative days, specific date, and weekday.</td>
+<td>Encoded direction and duration in one <code>duration</code> value (negative meant past).</td>
+</tr>
+<tr>
+<td><strong>v3</strong></td>
+<td>Began separating direction from duration, added weeks, represented times of day as ranges, and moved weekday/weekend calculations to the backend.</td>
+<td>A sign alone could not express both direction and boundary inclusion.</td>
+</tr>
+<tr>
+<td><strong>v4</strong></td>
+<td>Enforced one responsibility per field: five independent dimensions, typed processing stages, and separate policy files.</td>
+<td>The LLM still inferred AM/PM for ambiguous times.</td>
+</tr>
+<tr>
+<td><strong>v4.1</strong></td>
+<td>Moved AM/PM resolution to backend code after sparse-output migration made LLM inference inconsistent.</td>
+<td>Output-format changes also affected model inference stability.</td>
+</tr>
+<tr>
+<td><strong>v5</strong></td>
+<td>Sparse JSON: emit only populated fields; the backend interprets missing keys as unspecified.</td>
+<td>Required explicit validation to preserve meaningful zero values such as <code>relativeDays=0</code> across model-specific output differences.</td>
+</tr>
+</tbody></table><p><strong>Key change from v0 to v2:</strong> The queried location's timezone was not known until after an external API call, yet the original design required the LLM to calculate dates before that response arrived. I removed the current time from the prompt, limited the LLM to extracting the user's original temporal expressions, and moved offset calculations to backend code using UTC timestamps after retrieving the location's <code>tzOffset</code>.</p><h3 id="turning-point-hourly-requests-that-erased-the-requested-time-range">Turning point: hourly requests that erased the requested time range</h3><p>To handle phrases like <code>mỗi tiếng</code> (“every hour”) and <code>từng khung giờ</code> (“by time slot”), a prompt rule had been added: for hourly expressions, set <code>delta=5</code>, <code>relativeHours=0</code>, and all remaining time fields to <code>null</code>.</p><ul>
+<li><code>từng khung giờ tối nay</code> (“hourly tonight”) → the rule discarded “tonight” and requested five hours from the current time.</li>
+<li>Even if the model preserved <code>timeOfDay=eve</code>, the simultaneous <code>relativeHours=0</code> took precedence in the resolver, again yielding a range starting now.</li>
+<li>Removing the rule made <code>Đà Lạt mỗi tiếng</code> produce all-<code>null</code> fields, changing a list response into a single response.</li>
+</ul><p><strong>Root cause:</strong> This was a schema-design problem, not a prompt-priority problem.</p><ul>
+<li>The single <code>delta</code> field carried three different responsibilities: range length, list-versus-single-response selection, and hour-versus-day granularity.</li>
+<li><code>delta=5</code> could mean “five hours explicitly requested,” “the product's default of five items,” or simply “an hourly request.”</li>
+<li><code>timeOfDay</code> already represented a range with a start, end, and length; the hourly rule created a second, conflicting range.</li>
+</ul><p><strong>Rejected alternative:</strong> Split <code>delta</code> into <code>hourlyDelta</code> and <code>dailyDelta</code>. This would remove unit ambiguity but leave range length and response granularity entangled.</p><p><strong>Solution: Single responsibility per entity field</strong></p><ul>
+<li>Separated range length (<code>delta</code>), unit (<code>deltaUnit</code>), reference-boundary relation (<code>rangeRelation</code>), and response granularity (<code>requestedGranularity</code>).</li>
+<li>Hourly requests indicate presentation granularity only; they neither construct a new time range nor erase other temporal fields.</li>
+<li>Kept unspecified defaults and sentinels (such as <code>relativeHours=0</code> meaning “now”) out of the extracted entity. Backend policy selects default windows and list behavior.</li>
+</ul><h3 id="v4-five-semantic-dimensions">v4: Five semantic dimensions</h3><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Fields</th>
+<th>Question answered</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Date selection</strong></td>
+<td><code>specificDate</code>, <code>relativeDays</code>, <code>specificWeekday</code>, <code>weekPart</code> (+ <code>relativeWeeks</code> modifier)</td>
+<td>Which day?</td>
+</tr>
+<tr>
+<td><strong>Time of day</strong></td>
+<td><code>specificHour</code>, <code>meridiem</code>, <code>timeOfDay</code>, <code>relativeHours</code></td>
+<td>When during the day?</td>
+</tr>
+<tr>
+<td><strong>Explicit duration</strong></td>
+<td><code>delta</code> (always positive), <code>deltaUnit</code> (hour/day)</td>
+<td>How many forecast points?</td>
+</tr>
+<tr>
+<td><strong>Boundary relation</strong></td>
+<td><code>rangeRelation</code> (from/after/to/before)</td>
+<td>Which direction, and is the boundary included?</td>
+</tr>
+<tr>
+<td><strong>Response granularity</strong></td>
+<td><code>requestedGranularity</code> (hourly/daily)</td>
+<td>Should results be broken down by hour or by day?</td>
+</tr>
+</tbody></table><ul>
+<li>Values within a dimension are mutually exclusive, while independent dimensions can coexist. “Hourly tonight” preserves <code>relativeDays=0</code>, <code>timeOfDay=night</code>, and <code>requestedGranularity=hourly</code> simultaneously.</li>
+<li>“Three days from now” (<code>relativeDays=3</code>, a point in time) and “for the next three days” (<code>delta=3</code>, <code>after</code>, a continuous interval) use separate fields.</li>
+<li>Ambiguous quantities such as “a few days” or Vietnamese <code>vài ngày</code> are not forced into arbitrary numbers.</li>
+</ul><p><strong>Boundary relation = direction × inclusion (2 × 2)</strong></p><table>
+<thead>
+<tr>
+<th>Relation</th>
+<th>Direction</th>
+<th>Reference boundary</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>from</code></td>
+<td>Forward</td>
+<td>Included</td>
+<td>Three days starting today; four hours starting at 7.</td>
+</tr>
+<tr>
+<td><code>after</code></td>
+<td>Forward</td>
+<td>Excluded</td>
+<td>After 7; the next three days.</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td>Backward</td>
+<td>Included</td>
+<td>Through Thursday.</td>
+</tr>
+<tr>
+<td><code>before</code></td>
+<td>Backward</td>
+<td>Excluded</td>
+<td>Four days before December 25.</td>
+</tr>
+</tbody></table><h3 id="v41-resolving-ampm-in-backend-code">v4.1: Resolving AM/PM in backend code</h3><p>For expressions such as <code>6 giờ đêm nay</code> (“6 tonight”), the LLM inconsistently inferred <code>meridiem</code> using a time-of-day word without an explicit AM/PM marker. The original schema made <code>specificHour</code> and <code>timeOfDay</code> mutually exclusive, forcing the LLM to infer meridiem from information it was instructed to discard.</p><ul>
+<li>Allowed <code>specificHour</code> and <code>timeOfDay</code> to coexist and preserved both the numeric hour and any time-of-day expression.</li>
+<li>Unless the user explicitly says “8 giờ tối” or “7 pm,” the LLM returns <code>meridiem=null</code>; the backend resolves meridiem from the (time-of-day, hour) pair.</li>
+<li>Defined dawn/morning as AM and afternoon/evening as PM in policy. For categories crossing midnight or noon, such as night and lunch, resolved by hour (night 6–11 → PM; night 12–5 → AM).</li>
+</ul><h2 id="separating-computation-into-typed-pipeline-stages">Separating Computation into Typed Pipeline Stages</h2><p><code>RawTimeEntity → ForecastQueryPlan → CanonicalRange → ResolvedRange → PresentationPlan</code></p><p>Each stage returns a distinct type. Later stages do not reinterpret the semantics established by earlier ones.</p><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>RawTimeEntity — Parse input</strong></td>
+<td>Validate LLM output types and formats, round-trip-check real calendar dates (reject impossible dates such as February 30), distinguish <code>0</code> from missing values, validate dependent fields (<code>deltaUnit</code> requires <code>delta</code>), and support legacy outputs.</td>
+</tr>
+<tr>
+<td><strong>ForecastQueryPlan — Resolve meaning</strong></td>
+<td>Use shared <code>resolveByPriority</code> logic and configurable policy to select date, time, duration, and output granularity; record the decision's <code>source</code> in traces.</td>
+</tr>
+<tr>
+<td><strong>CanonicalRange — Calculate range</strong></td>
+<td>Use the queried city's local timezone to calculate overnight intervals (21:00–05:00) and week boundaries; if the current time falls inside an interval, return only the remaining portion.</td>
+</tr>
+<tr>
+<td><strong>ResolvedRange — Enforce forecast limits</strong></td>
+<td>Reject fully past ranges, trim partially past ranges to the present with an explanation, and if only the end of a range exceeds the forecast horizon, cap it at the limit (96 hourly or 15 daily points).</td>
+</tr>
+<tr>
+<td><strong>PresentationPlan — Plan output</strong></td>
+<td>Derive the response type and card range from the same resolved data; limit card cells to the available forecast horizon.</td>
+</tr>
+</tbody></table><ul>
+<li>Isolated temporal policies, forecast limits, and card presentation in separate policy files, so product changes such as raising the default from five to seven hourly items no longer required changes to interpretation logic.</li>
+<li>Recorded a <code>source</code> for every decision, making it possible to tell from logs whether an incorrect range originated in LLM extraction or backend calculation.</li>
+<li>Decomposed an approximately 500-line resolver into stage-specific modules and rewrote tests around the contracts of each stage.</li>
+</ul><h2 id="modeling-multilingual-time-expressions-consistently">Modeling Multilingual Time Expressions Consistently</h2><ul>
+<li>The Vietnamese <code>tới</code> (“upcoming”) implies different start points by unit: <code>trong 3 ngày tới</code> (“over the next three days”) starts tomorrow, while <code>trong 5 giờ tới</code> (“over the next five hours”) starts now.</li>
+<li>Modeled this as a unit-semantic distinction instead of a language-specific string exception: days are discrete calendar blocks; hours use a continuous rolling window.</li>
+<li>Separated point offsets (<code>10 giờ nữa</code> = a single point ten hours later) from durations (<code>10 giờ tới</code> = the next ten hours).</li>
+<li>Treated Vietnamese typed without diacritics (<code>toi</code>, <code>sap toi</code>) as a future marker only in temporal-range contexts.</li>
+</ul><h2 id="multi-turn-context-and-location-normalization">Multi-Turn Context and Location Normalization</h2><ul>
+<li>Searched earlier turns backward from the most recent for location, time, and weather metrics. Carried over temporal values as <strong>entire blocks</strong>, not individual fields, to avoid merging incompatible time expressions from different turns.</li>
+<li>Combined “What's the weather next week?” followed by “What about Monday?” into next Monday, but not when the current turn supplied a different date expression.</li>
+<li>Inherited a metric only when omitted; treated <code>all</code> as an explicit reset, so “Will it rain?” followed by “How's the weather?” would not retain a precipitation-only filter.</li>
+<li>Removed raw conversation history from entity-extraction inputs and assigned all multi-turn carryover to backend code. This later became the foundation for the roaming agent's multi-turn isolation design.</li>
+<li>Kept English lookup names (<code>Ho Chi Minh City</code>) separate from native names for display and speech (<code>Hồ Chí Minh</code>), avoided transliterating foreign cities, and did not invent corrections for unknown locations.</li>
+</ul><h2 id="reducing-llm-input-and-output">Reducing LLM Input and Output</h2><h3 id="send-only-the-requested-forecast-window-and-fields">Send only the requested forecast window and fields</h3><p>Originally, the full external API forecast was passed to the LLM. I switched to slicing the finalized <code>ResolvedRange</code> and sending only the fields and aggregates necessary to answer the user. I rounded values, attached units, and excluded raw weather-condition descriptions that destabilized response generation.</p><table>
+<thead>
+<tr>
+<th>Data type</th>
+<th class="align-right">Reduction in LLM input</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hourly forecast</td>
+<td class="align-right"><strong>99.5%</strong></td>
+</tr>
+<tr>
+<td>Hourly list</td>
+<td class="align-right">96.1%</td>
+</tr>
+<tr>
+<td>Air-quality forecast</td>
+<td class="align-right">95.0%</td>
+</tr>
+<tr>
+<td>Daily forecast</td>
+<td class="align-right">94.2%</td>
+</tr>
+<tr>
+<td>Today's forecast</td>
+<td class="align-right">94.0%</td>
+</tr>
+<tr>
+<td>Temperature range</td>
+<td class="align-right">81.8%</td>
+</tr>
+</tbody></table><ul>
+<li>Largest reduction: <strong>48,152 → 234 characters</strong>.</li>
+<li>Reduced cost while also limiting answer contamination by irrelevant source data.</li>
+<li>Required numerical values, units, and place names to come only from backend-provided data; prohibited inferring rainfall from cloud coverage alone.</li>
+<li>Made cards and natural-language answers use the same forecast source (the nearest hourly forecast) and time range, separating raw numeric values from formatted display strings through explicit types.</li>
+</ul><h3 id="sparse-json-emit-only-populated-fields">Sparse JSON: emit only populated fields</h3><p>Entity extraction averaged <strong>3.8 seconds per LLM call</strong> on the critical request path and accounted for the largest share of end-to-end latency. Input prompts had already been constrained by stability tests, leaving little room to reduce input tokens safely.</p><p>Production logs showed that, on average, <strong>14 of the 19 extraction fields were <code>null</code></strong>. I therefore targeted output tokens and generation time: the LLM emits only populated fields, and the backend interprets a missing key as “unspecified,” reusing existing validation and defaulting behavior. I explicitly preserved valid zero values such as <code>relativeDays=0</code>.</p><p>While introducing sparse output, I identified inconsistent AM/PM extraction and first moved that decision into backend code.</p><p><strong>Measurement design: compare like with like</strong></p><ul>
+<li>Matched <strong>722 pairs</strong> with identical requests and the same model.</li>
+<li>Used unchanged stages (response generation and intent classification) as control groups to distinguish experimental effects from execution-environment differences (<strong>-0.6%</strong>, with a 95% confidence interval including zero).</li>
+<li>Looked beyond means: 95% confidence intervals per latency percentile, the distribution of per-request changes, and a sign test for significance.</li>
+</ul><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th class="align-right">Before</th>
+<th class="align-right">After</th>
+<th class="align-right">Change</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Extraction output tokens</td>
+<td class="align-right">187</td>
+<td class="align-right">81</td>
+<td class="align-right"><strong>-55.8%</strong></td>
+</tr>
+<tr>
+<td>Mean extraction latency</td>
+<td class="align-right">3,764 ms</td>
+<td class="align-right">3,196 ms</td>
+<td class="align-right"><strong>-15% (-573 ms)</strong></td>
+</tr>
+<tr>
+<td>Extraction latency p50</td>
+<td class="align-right">3,500 ms</td>
+<td class="align-right">2,871 ms</td>
+<td class="align-right"><strong>-18%</strong></td>
+</tr>
+<tr>
+<td>Extraction latency p95</td>
+<td class="align-right">5,681 ms</td>
+<td class="align-right">5,494 ms</td>
+<td class="align-right">Not statistically significant</td>
+</tr>
+<tr>
+<td>Mean end-to-end latency</td>
+<td class="align-right">6,577 ms</td>
+<td class="align-right">6,046 ms</td>
+<td class="align-right"><strong>-8% (-531 ms)</strong></td>
+</tr>
+</tbody></table><ul>
+<li>Output tokens decreased in <strong>all 722 pairs</strong>; latency decreased in <strong>79%</strong> of pairs (sign test p ≈ 1 × 10⁻⁵⁴).</li>
+<li>Golden-set outcomes improved by a net <strong>14 cases</strong> (27 PASS → FAIL; 41 FAIL → PASS), with <strong>zero schema violations across 1,100 outputs</strong>.</li>
+<li>Trade-off: Additional instructions increased input tokens by 3.7%, but prompt caching kept the cost impact limited.</li>
+</ul><p><strong>Estimating the remaining latency floor</strong></p><p>Output tokens fell about 56%, but latency improved only 15%. I estimated why:</p><ul>
+<li>Removing 105 output tokens saved 573 ms, or approximately <strong>5.5 ms per output token</strong>.</li>
+<li>Of the original 3.8 seconds, about <strong>2.7 seconds</strong> appeared independent of output length—likely dominated by ~13K input tokens plus queuing and network overhead.</li>
+<li>The confidence intervals for tail latency above p90 included zero, suggesting that variability in upstream API response times dominated there.</li>
+<li>Concluded that further output-token reduction had diminishing returns; prioritized input-prompt simplification and prompt caching next.</li>
+</ul><h2 id="response-performance-and-streaming">Response Performance and Streaming</h2><h3 id="parallelizing-external-api-calls-with-selective-timeouts">Parallelizing external API calls with selective timeouts</h3><ul>
+<li>Parallelized independent current, daily, hourly, and air-quality API calls, eliminating duplicate requests made by the card and text-response paths.</li>
+<li>Separated answer-critical data from card-only data, allowing card-only requests to time out and be omitted on a <strong>best-effort</strong> basis.</li>
+</ul><table>
+<thead>
+<tr>
+<th>Request type</th>
+<th class="align-right">Before</th>
+<th class="align-right">After</th>
+<th class="align-right">Improvement</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Today's weather</td>
+<td class="align-right">2,086 ms</td>
+<td class="align-right">329 ms</td>
+<td class="align-right"><strong>84.2%</strong></td>
+</tr>
+<tr>
+<td>Tomorrow's weather</td>
+<td class="align-right">1,065 ms</td>
+<td class="align-right">403 ms</td>
+<td class="align-right"><strong>62.2%</strong></td>
+</tr>
+</tbody></table><h3 id="parallel-card-and-response-streaming">Parallel card and response streaming</h3><ul>
+<li>Ran LLM answer generation and card construction on independent tracks, sending ready cards immediately over SSE.</li>
+<li>Prevented duplicate deliveries using a stream handle that tracked emitted data keys.</li>
+<li>Reduced <strong>TTFT from 7.83 s to 4.64 s (40.7%)</strong>.</li>
+</ul><h3 id="resolving-infrastructure-level-stream-buffering">Resolving infrastructure-level stream buffering</h3><ul>
+<li><strong>Symptom:</strong> Tokens streamed individually in local development, but arrived in batches in dev, staging, and production, eliminating the TTFT improvement.</li>
+<li><strong>Investigation:</strong> Followed the deployment request path instead of assuming an application bug, and identified response buffering in the upstream NGINX Ingress proxy.</li>
+<li><strong>Fix:</strong> Added <code>nginx.ingress.kubernetes.io/proxy-buffering: "off"</code> to the relevant service's Helm values ingress annotations, restoring token-by-token SSE delivery.</li>
+</ul><h2 id="correctness-across-disconnects-and-concurrent-execution">Correctness Across Disconnects and Concurrent Execution</h2><h3 id="cancelling-the-entire-call-chain-when-a-user-disconnects">Cancelling the entire call chain when a user disconnects</h3><p><strong>Problem:</strong> Even when users disconnected before receiving an answer, LangGraph execution, LLM streaming, and Knowledge API calls continued until completion. Questions and answers never delivered to the user were still written to multi-turn history, contaminating later conversations and consuming tokens and connections without a recipient.</p><p><strong>Design:</strong> Propagate one client-disconnect signal across the full request call chain.</p><ul>
+<li>Implemented a handler connecting the SSE response's <code>close</code> event to a request-scoped <code>AbortController</code> (<code>signal</code>, <code>isCancelled</code>, <code>cleanup</code>).</li>
+<li>Guarded normal <code>close</code> events after a completed write (<code>writableEnded</code>) so they were not mistaken for cancellation.</li>
+<li>Passed the same signal through <code>graph.invoke</code>, shared model-call adapters, and Knowledge API streams, applying cancellation across all LLM calls without changing each individual agent.</li>
+<li>Adapted to each provider: GPT SDK <code>signal</code>, Gemini <code>config.abortSignal</code>, and Gemma <code>fetch</code> <code>signal</code>.</li>
+</ul><p><strong>Distinguishing timeouts from user cancellation</strong></p><ul>
+<li>Combined provider timeout signals and client signals with <code>AbortSignal.any</code>, stopping on whichever fired first.</li>
+<li>Since both cases surfaced as <code>AbortError</code>, inspected the client signal's <code>aborted</code> state to determine the cause.</li>
+<li>Logged client cancellations as <code>cancelled</code> at info level and provider timeouts as <code>timeout</code> at warn level, keeping user departures out of LLM failure metrics.</li>
+</ul><p><strong>Ending a disconnected turn:</strong> Rethrew the cancellation instead of converting it into an error response. This stopped downstream nodes immediately and skipped final-token flushes, history writes, and follow-up events. Cleaned up listeners in <code>finally</code> to avoid leaks.</p><h3 id="race-conditions-caused-by-shared-state-across-parallel-tracks">Race conditions caused by shared state across parallel tracks</h3><p><strong>Situation:</strong> Answer, card, and follow-up-question tracks ran concurrently and shared the same LangGraph state and request context.</p><p><strong>Finding</strong></p><ul>
+<li>The answer track was supposed to run without history to prevent locations and times from other turns leaking in; it accomplished this by directly clearing the history on a shared object.</li>
+<li>The follow-up-question track needed that history, so its result depended on the execution order across <code>await</code> points—it sometimes saw history and sometimes did not.</li>
+<li><strong>Single-threaded Node.js can still exhibit race conditions when asynchronous operations interleave around <code>await</code> and mutate shared objects.</strong></li>
+</ul><p><strong>Fix</strong></p><ul>
+<li>Reproduced the race and located every shared-state mutation.</li>
+<li>Passed history requirements as a per-call argument (<code>useHistory</code>) instead of mutating shared state, which became read-only.</li>
+<li>Resolved response language once at request entry rather than independently from headers and state inside different tracks, preventing inconsistent languages across outputs.</li>
+</ul><h2 id="outcomes">Outcomes</h2><ul>
+<li>Redesigned temporal entities into five independent semantic dimensions and a five-stage typed pipeline, recording decision provenance so incorrect ranges could be traced from logs.</li>
+<li>Passed all <strong>149 temporal regression and resolver contract tests</strong> (44 temporal-matrix cases and 105 resolver cases).</li>
+<li>Reduced LLM input by up to <strong>99.5%</strong>, extraction output tokens by <strong>55.8%</strong>, and mean extraction latency by <strong>15% (573 ms)</strong>.</li>
+<li>Cut external API latency by up to <strong>84.2%</strong> and TTFT by <strong>40.7%</strong>, tracing and fixing buffering issues all the way through the infrastructure layer.</li>
+<li>Eliminated history contamination after client disconnection and shared-state race conditions across parallel tracks.</li>
+</ul><hr></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="project-block"><h1 id="3-llm-agent-regression-test-automation" class="project-title">LLM Agent Regression Test Automation</h1><p><strong>December 2025 – August 2026</strong><br><code>TypeScript</code> <code>Node.js</code> <code>Jest</code> <code>YAML</code> <code>Redis Streams</code> <code>Google Sheets</code> <code>Slack</code></p><dl class="project-meta"><dt>Period</dt><dd>December 2025 – August 2026</dd><dt>Team</dt><dd>Sole engineer</dd><dt>Scope</dt><dd>Regression test automation design and implementation, multilingual test cases, synchronous and streaming validation, AI-based evaluation, and reporting</dd></dl><p>I automated the manual verification of hundreds to thousands of user requests whenever prompts or agent code changed.</p><blockquote>
+<p><strong>Key design decision:</strong> To automatically evaluate nondeterministic outputs, the test harness—and the conditions under which it runs—must be trustworthy before its results can be used to judge the service.</p>
+</blockquote><h2 id="problems-2">Problems</h2><ul>
+<li>Full regression checks across environments took approximately eight hours.</li>
+<li>Vietnamese responses required manual translation for quality review.</li>
+<li>It was difficult to assess the full impact of even a one-line prompt change by hand.</li>
+<li>Transient network failures were difficult to distinguish from genuine regressions.</li>
+</ul><h2 id="implementation">Implementation</h2><ul>
+<li>Managed Korean, English, and Vietnamese test cases in YAML.</li>
+<li>Applied the same validation criteria to synchronous responses and SSE streams.</li>
+<li>Separated evaluation layers: deterministic rules for result codes and intent/entity golden values; an AI judge for hallucinations, style, and response relevance.</li>
+<li>Re-ran flaky cases to distinguish intermittent infrastructure failures from actual regressions.</li>
+<li>Used Redis Streams to fan out the same requests to five model/temperature combinations and compare output variability.</li>
+<li>Added checkpoints and a circuit breaker to reduce rerun costs for long-running test suites.</li>
+<li>Connected failures to the prompt-improvement loop through Google Sheets, Slack, and terminal reports.</li>
+</ul><h2 id="fixing-reliability-issues-in-the-test-harness-itself">Fixing Reliability Issues in the Test Harness Itself</h2><p>Before trusting failure rates, I checked whether the test results were valid.</p><table>
+<thead>
+<tr>
+<th>Issue discovered</th>
+<th>Impact</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tests continued while the agent server was down.</td>
+<td>Network failures accumulated and were misclassified as prompt failures.</td>
+<td>Stopped automated prompt-optimization runs when over half of failures were network or HTTP 5xx errors; retried transient errors such as <code>ECONNREFUSED</code>.</td>
+</tr>
+<tr>
+<td>The AI judge used a weekday fixed in an environment variable.</td>
+<td>The configured weekday diverged from the real date, causing incorrect scoring of answers involving “tomorrow” or “this week.”</td>
+<td>Generated dates and weekdays from the runtime clock; reserved environment variables for date mocking.</td>
+</tr>
+<tr>
+<td>Concurrent runs wrote to the same checkpoint file.</td>
+<td>Automated prompt optimization and manual tests overwrote each other's progress.</td>
+<td>Separated checkpoint files by execution and distinguished synchronous and streaming modes in case keys.</td>
+</tr>
+</tbody></table><h2 id="results">Results</h2><ul>
+<li>Reduced full regression verification from <strong>8 hours to approximately 20 minutes (95.8%)</strong>.</li>
+<li>Built <strong>3,000+ multilingual regression cases</strong>.</li>
+<li>Shifted regression checks from a one-time pre-release gate to a repeatable feedback loop throughout development.</li>
+</ul><hr></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="project-block"><h1 id="4-kt-giga-genie-ai-speaker--training-data-platform-sql-optimization" class="project-title">KT GiGA Genie AI Speaker | Training Data Platform SQL Optimization</h1><p><strong>June 2025 – October 2025</strong><br><code>Python</code> <code>Django</code> <code>PostgreSQL 9.6</code></p><dl class="project-meta"><dt>Period</dt><dd>June 2025 – October 2025</dd><dt>Team</dt><dd>One developer and one operations engineer</dd><dt>Scope</dt><dd>Large-query bottleneck analysis, SQL/index optimization, batch failure investigation, and data consistency validation</dd></dl><p>I resolved a database-wide incident in a training-data platform that maintains utterance dictionaries for an AI speaker's speech recognition and synthesis models. A daily extraction batch query was blocking the database. I redesigned seven music (album, track, artist) and TV-content dictionary queries based on their execution plans.</p><blockquote>
+<p><strong>Key design decision:</strong> A faster query is not an improvement until it has been proven to return the same results. If equivalence cannot be established, the optimization should not ship.</p>
+</blockquote><h2 id="problems-3">Problems</h2><ul>
+<li>After the database server was rebuilt and caches were lost, a query ran for over five hours and blocked other pipelines sharing the database.</li>
+<li>An underlying bottleneck previously masked by caching surfaced as excessive disk I/O.</li>
+<li>The same inefficient SQL patterns appeared across seven queries.</li>
+</ul><table>
+<thead>
+<tr>
+<th>Anti-pattern</th>
+<th>Original approach</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Row-by-row scalar subqueries</td>
+<td>Queried the same metadata table three times, once for each column.</td>
+<td>Three repeated lookups per result row.</td>
+</tr>
+<tr>
+<td>Duplicate lookups with the same predicate</td>
+<td>Queried a job ID and then joined the same table again under the same condition.</td>
+<td>Repeated scans of the same table.</td>
+</tr>
+<tr>
+<td>Redundant sorting/grouping</td>
+<td>Nested <code>ORDER BY</code> clauses and duplicate <code>GROUP BY</code> clauses that did not affect the result.</td>
+<td>Unnecessary sorting and deduplication.</td>
+</tr>
+<tr>
+<td>Function applied to date column</td>
+<td><code>to_char(complete_date, 'YYYYMMDD') = '20250806'</code></td>
+<td>Prevented direct use of the date index and caused a full scan.</td>
+</tr>
+<tr>
+<td>Duplicated subquery logic</td>
+<td>Recomputed the “latest job date” in each <code>UNION ALL</code> branch.</td>
+<td>Repeated the same calculation for every branch.</td>
+</tr>
+</tbody></table><h2 id="execution-plan-driven-optimization">Execution-Plan-Driven Optimization</h2><p>I used <code>EXPLAIN ANALYZE</code> to identify the actual expensive plan nodes before addressing each pattern.</p><h3 id="1-scalar-subqueries-→-one-join">1. Scalar subqueries → One JOIN</h3><pre data-lang="sql"><code class="hljs sql"><span class="hljs-comment">-- Before: query the metadata table three times per row</span>
+<span class="hljs-keyword">SELECT</span> (<span class="hljs-keyword">SELECT</span> album_id  <span class="hljs-keyword">FROM</span> music_meta <span class="hljs-keyword">WHERE</span> idx <span class="hljs-operator">=</span> e.word_idx) <span class="hljs-keyword">AS</span> album_id,
+       (<span class="hljs-keyword">SELECT</span> song_id   <span class="hljs-keyword">FROM</span> music_meta <span class="hljs-keyword">WHERE</span> idx <span class="hljs-operator">=</span> e.word_idx) <span class="hljs-keyword">AS</span> song_id,
+       (<span class="hljs-keyword">SELECT</span> singer_id <span class="hljs-keyword">FROM</span> music_meta <span class="hljs-keyword">WHERE</span> idx <span class="hljs-operator">=</span> e.word_idx) <span class="hljs-keyword">AS</span> artist_id, ...
+
+<span class="hljs-comment">-- After: retrieve all three columns with one JOIN</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">DISTINCT</span> m.album_id, m.song_id, m.singer_id, ...
+<span class="hljs-keyword">FROM</span> work w
+<span class="hljs-keyword">JOIN</span> entity_dict e <span class="hljs-keyword">ON</span> e.work_idx   <span class="hljs-operator">=</span> w.work_idx
+<span class="hljs-keyword">JOIN</span> music_meta  m <span class="hljs-keyword">ON</span> m.idx        <span class="hljs-operator">=</span> e.word_idx
+<span class="hljs-keyword">JOIN</span> tts_dict    t <span class="hljs-keyword">ON</span> t.entity_idx <span class="hljs-operator">=</span> e.entity_idx
+<span class="hljs-keyword">JOIN</span> stt_dict    s <span class="hljs-keyword">ON</span> s.entity_idx <span class="hljs-operator">=</span> e.entity_idx
+</code></pre><ul>
+<li>Removed an inline view used for duplicate lookups, unnecessary inner <code>ORDER BY</code> clauses, and redundant grouping; replaced them with one <code>DISTINCT</code> where appropriate.</li>
+<li>Converted implicit joins into explicit <code>JOIN</code> syntax to separate join conditions from filtering predicates.</li>
+</ul><h3 id="2-date-formatting-predicate-→-half-open-range">2. Date formatting predicate → Half-open range</h3><pre data-lang="sql"><code class="hljs sql"><span class="hljs-comment">-- Before: transform the indexed column</span>
+<span class="hljs-keyword">WHERE</span> to_char(w.complete_date, <span class="hljs-string">'YYYYMMDD'</span>) <span class="hljs-operator">=</span> :target_date
+
+<span class="hljs-comment">-- After: compare the raw column over [start of day, next day)</span>
+<span class="hljs-keyword">WHERE</span> w.complete_date <span class="hljs-operator">&gt;=</span> :target_date::<span class="hljs-type">date</span>
+  <span class="hljs-keyword">AND</span> w.complete_date <span class="hljs-operator">&lt;</span>  :target_date::<span class="hljs-type">date</span> <span class="hljs-operator">+</span> <span class="hljs-type">INTERVAL</span> <span class="hljs-string">'1 day'</span>
+</code></pre><ul>
+<li>Designed composite indexes around date conditions and frequently used filters, enabling a move from sequential scans toward index scans where semantics permitted.</li>
+</ul><h3 id="3-repeated-subqueries-→-calculate-once-in-a-cte">3. Repeated subqueries → Calculate once in a CTE</h3><ul>
+<li>TV utterance dictionaries were generated by attaching different templates—such as “play ~,” “show ~,” and “~ on YouTube”—to the same content via <code>UNION ALL</code>.</li>
+<li>Calculated the latest job date within the period and the target content once in a CTE; each branch then performed only its string concatenation.</li>
+</ul><h2 id="verifying-result-equivalence">Verifying Result Equivalence</h2><ul>
+<li>Executed the original and optimized queries against three days of real production data (<strong>August 6–8, 2025</strong>) and stored their results in temporary tables.</li>
+<li>Compared row counts and complete row-level sets; deployed only after <strong>100% equivalence across all seven queries</strong> was confirmed.</li>
+</ul><h3 id="an-optimization-rejected-for-correctness-retaining-to_char">An optimization rejected for correctness: retaining <code>to_char</code></h3><ul>
+<li>One TV date-range query first selected the latest job <strong>date</strong> in the range, then joined all jobs completed on that date.</li>
+<li>Because the completion column was <code>timestamptz</code>, replacing the date-formatted comparison with an exact timestamp match returned only rows completed at the <strong>same time</strong>, omitting other jobs completed on the same calendar day.</li>
+<li>The new plan used an index and ran faster, but did <strong>not</strong> preserve business semantics. I kept <code>to_char</code> for that case and improved performance through reduced subquery duplication and simpler joins instead.</li>
+</ul><h2 id="results-1">Results</h2><table>
+<thead>
+<tr>
+<th>Query</th>
+<th class="align-right">Before</th>
+<th class="align-right">After</th>
+<th class="align-right">Improvement</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Incident-causing batch query</td>
+<td class="align-right">More than 5 hours</td>
+<td class="align-right">Within minutes</td>
+<td class="align-right">—</td>
+</tr>
+<tr>
+<td>Separate representative lookup API</td>
+<td class="align-right">353 ms</td>
+<td class="align-right">6 ms</td>
+<td class="align-right"><strong>98.3%</strong></td>
+</tr>
+<tr>
+<td>TV utterance dictionary lookup</td>
+<td class="align-right">369 ms</td>
+<td class="align-right">62 ms</td>
+<td class="align-right"><strong>83%</strong></td>
+</tr>
+<tr>
+<td>TV content dictionary lookup</td>
+<td class="align-right">401 ms</td>
+<td class="align-right">167 ms</td>
+<td class="align-right"><strong>58%</strong></td>
+</tr>
+</tbody></table><ul>
+<li>Restored successful completion of the daily batch and its downstream stages.</li>
+<li>Documented SQL and composite-index design standards; introduced slow-query and API-duration logging to detect similar bottlenecks earlier.</li>
+</ul><hr></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="project-block"><h1 id="5-kt-customer-center-dial-100-ai-voicebot--operations-platform-enhancement" class="project-title">KT Customer Center (Dial 100) AI Voicebot | Operations Platform Enhancement</h1><p><strong>July 2024 – June 2025</strong><br><code>Java</code> <code>Spring Boot</code> <code>PostgreSQL</code> <code>OpenSearch</code> <code>React</code> <code>RBAC</code></p><dl class="project-meta"><dt>Period</dt><dd>July 2024 – June 2025</dd><dt>Team</dt><dd>Four engineers on my workstream; approximately 20 developers overall</dd><dt>Scope</dt><dd>Operations-platform backend, unified log search, bulk permission management, access controls and audit history, and deployment automation</dd></dl><p>I developed an operations platform for unified search across speech recognition/synthesis (STT/TTS) and conversation-engine logs, and for managing customer service schedules, campaigns, and scenario-testing permissions.</p><blockquote>
+<p><strong>Key design decision:</strong> Do not assume an ORM's automatic behavior. Inspect when SQL is actually executed, then control the order of reads and writes explicitly in application flow.</p>
+</blockquote><h2 id="reducing-repeated-queries-during-bulk-permission-updates">Reducing Repeated Queries During Bulk Permission Updates</h2><p><strong>Context:</strong> Bulk approval of permissions for hundreds or thousands of call-center agents, scoped by tenant, department, and menu.</p><p><strong>Root-cause analysis</strong></p><ul>
+<li>When code modified an entity inside a loop and then executed another <code>findBy</code> query, JPA performed an <strong>automatic flush before the query</strong> so the query would reflect changes in the persistence context.</li>
+<li>Each iteration therefore issued an unintended UPDATE alongside a SELECT, producing approximately <strong>2N queries</strong>.</li>
+<li>Confirmed precisely when queries executed using SQL logs and Hibernate statistics.</li>
+</ul><p><strong>Fix</strong></p><ul>
+<li>Replaced full lookups with existence checks where only existence mattered.</li>
+<li>Separated records to create from records to update before processing.</li>
+<li>Collected modifications inside the loop and performed the bulk save at the end, preventing intermediate flushes.</li>
+<li>Compared query counts before and after using Hibernate statistics.</li>
+</ul><p><strong>Result:</strong> Reduced the number of repeated queries by approximately <strong>50%</strong>.</p></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+</body></html>
